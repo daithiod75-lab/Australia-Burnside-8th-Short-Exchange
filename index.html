@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>明秀日立・オーストラリア交換留学お助けガイド</title>
+    <!-- Tailwind CSS for robust, high-performance UI components -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for visual indicators and navigation icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter & M PLUS Rounded 1c for highly legible Japanese typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', 'Inter', sans-serif;
+            background-color: #f0fdfa; /* Light teal bg */
+        }
+        .tab-active {
+            border-bottom-width: 4px;
+            border-color: #0d9488;
+            color: #0f766e;
+            font-weight: 900;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        .plug-animate {
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 transition-colors duration-300">
+
+    <header class="bg-gradient-to-r from-teal-700 via-emerald-600 to-amber-500 text-white shadow-md relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto px-4 py-8 relative z-10 flex flex-col md:flex-row justify-between items-center">
+            
+            <!-- Logo & Title Area -->
+            <div class="flex items-center space-x-4 mb-4 md:mb-0">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg border-2 border-amber-300">
+                    <span class="text-teal-600 font-extrabold text-2xl">明秀</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-teal-950 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full" id="doc-badge">しおり「R08_オーストラリア＿説明書_生徒保護者用.docx」完全準拠</span>
+                    </div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight mt-1 animate-fade-in" id="header-title" data-ja="第8回オーストラリア交換留学・お助けナビ" data-en="8th Aussie Exchange Study Tour Navigator">
+                        第8回オーストラリア交換留学・お助けナビ
+                    </h1>
+                    <p class="text-xs md:text-sm font-semibold mt-0.5 text-teal-50 opacity-95" data-ja="明秀学園日立高等学校 ✕ バーンサイド州立高校" data-en="Meishu Gakuen Hitachi High School ✕ Burnside State High School">
+                        明秀学園日立高等学校 ✕ バーンサイド州立高校
+                    </p>
+                </div>
+            </div>
+
+            <!-- Language Switch Button -->
+            <div class="flex flex-wrap items-center gap-3">
+                <button onclick="toggleLanguage()" class="bg-teal-900/50 hover:bg-teal-900/70 text-white border border-white/30 font-bold px-5 py-2.5 rounded-full shadow-md transition-all duration-200 transform hover:scale-105 flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-globe text-amber-300"></i>
+                    <span id="lang-btn-text">English / 英語に切り替え</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-teal-950 text-white py-4 px-4 shadow-inner">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-4">
+            
+            <!-- Real-time Clocks -->
+            <div class="flex flex-wrap items-center justify-center gap-6 text-xs md:text-sm font-semibold">
+                <div class="flex items-center gap-2 bg-teal-900/60 px-4 py-2 rounded-xl">
+                    <span class="text-xl">🇯🇵</span>
+                    <span data-ja="日本・日立時間:" data-en="Japan (Hitachi) Time:">日本・日立時間:</span>
+                    <span id="jst-clock" class="font-mono text-amber-300 text-base">--:--:--</span>
+                </div>
+                <div class="flex items-center gap-2 bg-teal-900/60 px-4 py-2 rounded-xl">
+                    <span class="text-xl">🇦🇺</span>
+                    <span data-ja="豪州・クイーンズランド時間:" data-en="Aussie (QLD) Time:">豪州・クイーンズランド時間:</span>
+                    <span id="aest-clock" class="font-mono text-amber-300 text-base">--:--:--</span>
+                    <span class="text-[10px] bg-amber-400 text-teal-950 px-2 py-0.5 rounded font-bold" data-ja="時差 +1時間" data-en="+1 Hour Difference">時差 +1時間</span>
+                </div>
+            </div>
+
+            <!-- Live Countdown -->
+            <div class="flex items-center gap-3 bg-amber-400 text-teal-950 px-5 py-2 rounded-full font-extrabold shadow-md text-xs md:text-sm">
+                <i class="fa-solid fa-plane-departure animate-bounce"></i>
+                <span data-ja="日本出発まで:" data-en="Countdown to Trip:">日本出発まで:</span>
+                <span id="countdown-timer" class="font-mono text-sm md:text-base">---</span>
+            </div>
+        </div>
+    </section>
+
+    <nav class="bg-white border-b border-teal-100 sticky top-0 z-50 shadow-sm overflow-x-auto">
+        <div class="max-w-7xl mx-auto px-4 flex justify-start lg:justify-between items-center whitespace-nowrap text-xs md:text-sm">
+            <button onclick="switchTab('tab-schedule')" id="btn-tab-schedule" class="py-4 px-4 font-bold text-teal-600 hover:text-teal-800 border-b-2 border-transparent transition-all duration-150 tab-active">
+                <i class="fa-regular fa-calendar-days mr-1 text-lg"></i><span data-ja="旅程・ビザ手続き" data-en="Itinerary & Visa">旅程・ビザ手続き</span>
+            </button>
+            <button onclick="switchTab('tab-luggage')" id="btn-tab-luggage" class="py-4 px-4 font-bold text-teal-600 hover:text-teal-800 border-b-2 border-transparent transition-all duration-150">
+                <i class="fa-solid fa-suitcase-rolling mr-1 text-lg"></i><span data-ja="パッキング・重量制限" data-en="Packing Simulator">パッキング・重量制限</span>
+            </button>
+            <button onclick="switchTab('tab-tech')" id="btn-tab-tech" class="py-4 px-4 font-bold text-teal-600 hover:text-teal-800 border-b-2 border-transparent transition-all duration-150">
+                <i class="fa-solid fa-laptop-code mr-1 text-lg"></i><span data-ja="スマホ・電気・保険" data-en="Phones, Power & Insurance">スマホ・電気・保険</span>
+            </button>
+            <button onclick="switchTab('tab-money')" id="btn-tab-money" class="py-4 px-4 font-bold text-teal-600 hover:text-teal-800 border-b-2 border-transparent transition-all duration-150">
+                <i class="fa-solid fa-credit-card mr-1 text-lg"></i><span data-ja="キャッシュレス物価" data-en="Money & Cashless">キャッシュレス物価</span>
+            </button>
+            <button onclick="switchTab('tab-card')" id="btn-tab-card" class="py-4 px-4 font-bold text-teal-600 hover:text-teal-800 border-b-2 border-transparent transition-all duration-150">
+                <i class="fa-solid fa-pen-clip mr-1 text-lg"></i><span data-ja="入国カード練習ボード" data-en="Passenger Card Practice">入国カード練習ボード</span>
+            </button>
+            <button onclick="switchTab('tab-local')" id="btn-tab-local" class="py-4 px-4 font-bold text-teal-600 hover:text-teal-800 border-b-2 border-transparent transition-all duration-150">
+                <i class="fa-solid fa-school mr-1 text-lg"></i><span data-ja="現地生活・天気・食" data-en="School, Weather & Food">現地生活・天気・食</span>
+            </button>
+            <button onclick="switchTab('tab-consent')" id="btn-tab-consent" class="py-4 px-4 font-bold text-teal-600 hover:text-teal-800 border-b-2 border-transparent transition-all duration-150">
+                <i class="fa-regular fa-file-pdf mr-1 text-lg"></i><span data-ja="各種同意書・連絡先" data-en="Consent & Contact">各種同意書・連絡先</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- App Content Wrapper -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+
+        <section id="tab-schedule" class="tab-content block space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Flight Schedule Cards -->
+                <div class="lg:col-span-2 space-y-6">
+                    <h3 class="text-xl md:text-2xl font-black text-teal-800 flex items-center gap-2">
+                        <i class="fa-solid fa-plane-departure"></i>
+                        <span data-ja="日本出国・帰国フライト詳細" data-en="Departure & Return Flight Schedule">日本出国・帰国フライト詳細</span>
+                    </h3>
+
+                    <!-- Outbound Flight Card -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-teal-100 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-teal-500 text-white font-bold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider" data-ja="往路" data-en="Outbound">往路</div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center text-teal-600 font-extrabold">1</span>
+                            <h4 class="text-base md:text-lg font-bold text-teal-950" data-ja="8月17日（月）日本出国（成田 ➔ ブリスベン）" data-en="August 17 (Mon) - Leaving Japan">8月17日（月）日本出国（成田 ➔ ブリスベン）</h4>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs md:text-sm">
+                            <div class="bg-teal-50/50 p-4 rounded-2xl">
+                                <span class="text-xs text-teal-600 font-bold uppercase tracking-wider block" data-ja="学校集合・出発" data-en="School Assembly">学校集合・出発</span>
+                                <span class="font-extrabold text-teal-950 text-lg block mt-1">15:30</span>
+                                <span class="text-xs text-slate-500 block" data-ja="学校の公用車で成田空港へ移動" data-en="Leave by school vehicle to Narita">学校の公用車で成田空港へ移動</span>
+                            </div>
+                            <div class="bg-teal-50/50 p-4 rounded-2xl">
+                                <span class="text-xs text-teal-600 font-bold uppercase tracking-wider block" data-ja="フライト情報" data-en="Flight Info">フライト情報</span>
+                                <span class="font-extrabold text-teal-950 text-base block mt-1">ジェットスター JQ10便</span>
+                                <span class="text-xs text-slate-500 block" data-ja="成田空港(NRT) 20:50発 (直行便/9時間)" data-en="Narita (NRT) 20:50 Depart">成田空港(NRT) 20:50発 (直行便/9時間)</span>
+                            </div>
+                            <div class="bg-teal-50/50 p-4 rounded-2xl">
+                                <span class="text-xs text-teal-600 font-bold uppercase tracking-wider block" data-ja="ブリスベン空港到着" data-en="Arrival in Brisbane">ブリスベン空港到着</span>
+                                <span class="font-extrabold text-teal-950 text-lg block mt-1">翌朝 06:45着</span>
+                                <span class="text-xs text-slate-500 block" data-ja="8月18日（火）第2ターミナル着" data-en="Aug 18 (Tue), travel to school">8月18日（火）第2ターミナル着</span>
+                            </div>
+                        </div>
+
+                        <!-- Booklet QR 1 & 2 insertion -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 pt-6 border-t border-teal-100">
+                            <div class="bg-teal-950/5 p-4 rounded-2xl flex items-center gap-4">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.jetstar.com/jp/ja/flight-status" alt="JQ10 Tracking" class="w-20 h-20 bg-white p-1 rounded-xl shadow-sm border border-teal-100">
+                                <div>
+                                    <span class="text-xs text-teal-800 font-bold block" data-ja="🔍 QR 1: 往路便リアルタイム追跡" data-en="🔍 QR 1: Outbound Flight Status">🔍 QR 1: 往路便リアルタイム追跡</span>
+                                    <span class="text-[10px] text-slate-500 block mt-0.5 leading-tight" data-ja="JQ10便の遅延や欠航情報を確認" data-en="Check real-time status of JQ10">JQ10便の遅延や欠航情報を確認</span>
+                                    <a href="https://www.jetstar.com/jp/ja/flight-status" target="_blank" class="mt-2 inline-block bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-[10px] px-2.5 py-1 rounded-lg transition" data-ja="直接アクセスする" data-en="Open Direct Link">直接アクセスする</a>
+                                </div>
+                            </div>
+                            <div class="bg-teal-950/5 p-4 rounded-2xl flex items-center gap-4">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.bne.com.au/passenger/passenger-guide/terminal-maps" alt="BNE Map" class="w-20 h-20 bg-white p-1 rounded-xl shadow-sm border border-teal-100">
+                                <div>
+                                    <span class="text-xs text-teal-800 font-bold block" data-ja="🗺️ QR 2: ブリスベン空港マップ" data-en="🗺️ QR 2: Brisbane Airport Map">🗺️ QR 2: ブリスベン空港マップ</span>
+                                    <span class="text-[10px] text-slate-500 block mt-0.5 leading-tight" data-ja="国際線第2ターミナルの構造を確認" data-en="Verify layout of International Terminal 2">国際線第2ターミナルの構造を確認</span>
+                                    <a href="https://www.bne.com.au/passenger/passenger-guide/terminal-maps" target="_blank" class="mt-2 inline-block bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-[10px] px-2.5 py-1 rounded-lg transition" data-ja="直接アクセスする" data-en="Open Direct Link">直接アクセスする</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Return Flight Card -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-teal-100 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-amber-500 text-white font-bold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider" data-ja="復路" data-en="Return">復路</div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 font-extrabold">2</span>
+                            <h4 class="text-base md:text-lg font-bold text-teal-950" data-ja="8月27日（木）豪州出国 ➔ 帰国" data-en="August 27 (Thu) - Aussie Departure & Return">8月27日（木）豪州出国 ➔ 帰国</h4>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs md:text-sm">
+                            <div class="bg-amber-50/30 p-4 rounded-2xl">
+                                <span class="text-xs text-amber-600 font-bold uppercase tracking-wider block" data-ja="豪州フライト情報" data-en="Flight Info">豪州フライト情報</span>
+                                <span class="font-extrabold text-teal-950 text-base block mt-1">ジェットスター JQ9便</span>
+                                <span class="text-xs text-slate-500 block" data-ja="ブリスベン(BNE) 09:30発 (9時間)" data-en="Brisbane (BNE) 09:30 Depart">ブリスベン(BNE) 09:30発 (9時間)</span>
+                            </div>
+                            <div class="bg-amber-50/30 p-4 rounded-2xl">
+                                <span class="text-xs text-amber-600 font-bold uppercase tracking-wider block" data-ja="成田空港到着" data-en="Arrival Narita">成田空港到着</span>
+                                <span class="font-extrabold text-teal-950 text-lg block mt-1">同日 18:30着</span>
+                                <span class="text-xs text-slate-500 block" data-ja="8月27日（木）受託手荷物回収・入国審査" data-en="Arrival procedures in Narita">8月27日（木）受託手荷物回収・入国審査</span>
+                            </div>
+                            <div class="bg-amber-50/30 p-4 rounded-2xl">
+                                <span class="text-xs text-amber-600 font-bold uppercase tracking-wider block" data-ja="明秀学園帰着・引き渡し" data-en="School Return">明秀学園帰着・引き渡し</span>
+                                <span class="font-extrabold text-teal-950 text-lg block mt-1">翌日 21:00頃</span>
+                                <span class="text-xs text-slate-500 block" data-ja="※教員が学校で引き渡し解散" data-en="August 28 (Fri) Assembly & Dismissal">※教員が学校で引き渡し解散</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ETA App Guide Widget -->
+                <div class="bg-gradient-to-br from-teal-900 to-emerald-950 text-white rounded-3xl p-6 shadow-xl space-y-6">
+                    <div class="text-center">
+                        <span class="bg-amber-400 text-teal-950 font-bold px-3 py-1 rounded-full text-xs uppercase tracking-wider" data-ja="重要渡航手続き" data-en="Mandatory Visa">重要渡航手続き</span>
+                        <h4 class="text-xl font-bold mt-2" data-ja="オーストラリア ETA (電子渡航許可)" data-en="Australian ETA (E-Visa)">オーストラリア ETA (電子渡航許可)</h4>
+                        <p class="text-xs text-slate-300 mt-1" data-ja="個人パスポート保持者は必ずアプリより登録が必要です" data-en="Mandatory application via the official app">個人パスポート保持者は必ずアプリより登録が必要です</p>
+                    </div>
+
+                    <!-- Interactive App Screen Simulation -->
+                    <div class="bg-white text-slate-800 rounded-2xl p-4 shadow-inner relative max-w-xs mx-auto">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-3">
+                            <span class="text-[10px] font-bold text-slate-400">Australian ETA App</span>
+                            <div class="flex gap-1">
+                                <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+                                <span class="w-1.5 h-1.5 bg-yellow-500 rounded-full"></span>
+                            </div>
+                        </div>
+
+                        <!-- Step Walkthrough inside simulated app -->
+                        <div id="eta-step-content" class="text-center py-4 space-y-2">
+                            <!-- JS loaded dynamic content -->
+                        </div>
+
+                        <!-- Mini Navigation for Application Simulator -->
+                        <div class="flex justify-between mt-4">
+                            <button onclick="changeEtaStep(-1)" class="text-teal-600 hover:text-teal-800 font-bold text-xs flex items-center gap-1">
+                                <i class="fa-solid fa-arrow-left"></i> <span data-ja="前へ" data-en="Prev">前へ</span>
+                            </button>
+                            <span id="eta-step-indicator" class="text-xs text-slate-400 font-bold">1 / 4</span>
+                            <button onclick="changeEtaStep(1)" class="text-teal-600 hover:text-teal-800 font-bold text-xs flex items-center gap-1">
+                                <span data-ja="次へ" data-en="Next">次へ</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Booklet QR 3 Integration -->
+                    <div class="space-y-4 pt-4 border-t border-teal-800">
+                        <p class="text-xs text-amber-300 text-center font-bold animate-pulse" data-ja="▼ スマホで読み取って即登録！" data-en="▼ Scan with Phone to Start">▼ スマホで読み取って即登録！</p>
+                        
+                        <div class="bg-teal-950 p-4 rounded-2xl flex items-center gap-4 border border-teal-800">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.youtube.com/results?search_query=オーストラリア+ETA+申請方法" alt="ETA Video Guide QR" class="w-20 h-20 bg-white p-1 rounded-xl shadow-md border-2 border-amber-300">
+                            <div class="text-xs text-slate-200">
+                                <span class="font-bold text-amber-300 block mb-1" data-ja="🎥 QR 3: ETA登録解説ビデオ" data-en="🎥 QR 3: ETA Video Tutorial">🎥 QR 3: ETA登録解説ビデオ</span>
+                                <span data-ja="しおり推奨の動画解説へアクセスします。" data-en="Step-by-step video guide for mobile application.">しおり推奨の動画解説へアクセスします。</span>
+                                <a href="https://www.youtube.com/results?search_query=オーストラリア+ETA+申請方法" target="_blank" class="mt-2 inline-block bg-amber-400 hover:bg-amber-500 text-teal-950 font-extrabold text-[10px] px-2.5 py-1 rounded-lg transition" data-ja="直接アクセスする" data-en="Open Direct Link">直接アクセスする</a>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                            <a href="https://apps.apple.com/jp/app/australianeta/id1527934368" target="_blank" class="bg-teal-800 hover:bg-teal-700 text-white font-bold py-2 rounded-xl block transition">
+                                <i class="fa-brands fa-apple mr-1"></i> iPhone版アプリ
+                            </a>
+                            <a href="https://play.google.com/store/apps/details?id=au.gov.homeaffairs.eta" target="_blank" class="bg-teal-800 hover:bg-teal-700 text-white font-bold py-2 rounded-xl block transition">
+                                <i class="fa-brands fa-android mr-1"></i> Android版アプリ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-teal-50 space-y-6">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-black text-teal-800 flex items-center gap-2">
+                            <i class="fa-solid fa-map-signs"></i>
+                            <span data-ja="出入国および検疫の４大ステップ" data-en="Full Steps: JP Departure & AU Entry">出入国および検疫の４大ステップ</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1" data-ja="飛行機を降りてから空港の外に出るまでの全体の流れを把握しましょう。" data-en="Understand airport transit and quarantine procedures.">飛行機を降りてから空港の外に出るまでの全体の流れを把握しましょう。</p>
+                    </div>
+                    <!-- Booklet QR 4 Integration -->
+                    <div class="bg-teal-50 p-3 rounded-2xl flex items-center gap-3 border border-teal-100">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.youtube.com/results?search_query=オーストラリア+スマートゲート+入国方法" alt="SmartGate Arrival QR" class="w-16 h-16 bg-white p-0.5 rounded-lg border">
+                        <div class="text-[11px] text-teal-950">
+                            <span class="font-bold block" data-ja="✈️ QR 4: 入国審査(SmartGate)動画" data-en="✈️ QR 4: Entry (SmartGate) Video">✈️ QR 4: 入国審査(SmartGate)動画</span>
+                            <span class="text-slate-500 block leading-tight mt-1" data-ja="スマートゲート(16歳以上)の使い方をビデオで確認！" data-en="Scan to watch self-service smart gate entry.">スマートゲート(16歳以上)の使い方をビデオで確認！</span>
+                            <a href="https://www.youtube.com/results?search_query=オーストラリア+スマートゲート+入国方法" target="_blank" class="mt-1.5 inline-block bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-[9px] px-2 py-0.5 rounded transition" data-ja="直接アクセスする" data-en="Open Direct Link">直接アクセスする</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+                    <!-- Step 1 -->
+                    <div class="bg-slate-50 p-5 rounded-2xl relative border-l-4 border-teal-500">
+                        <span class="absolute top-4 right-4 text-xs font-bold text-teal-500 bg-teal-100 px-2 py-0.5 rounded">STEP 1</span>
+                        <div class="text-2xl mb-2">🇯🇵 🛫</div>
+                        <h5 class="font-bold text-teal-950 text-sm md:text-base" data-ja="成田での預け入れ" data-en="Narita Check-In">成田での預け入れ</h5>
+                        <p class="text-xs text-slate-600 mt-2" data-ja="受託手荷物（スーツケース）は最大20kgまで。モバイルバッテリーや精密機器は絶対に預けず、機内手荷物に入れてください！" data-en="Verify passports and check baggage. Laptops/mobile power banks must go in carry-on!">受託手荷物（スーツケース）は最大20kgまで。モバイルバッテリーや精密機器は絶対に預けず、機内手荷物に入れてください！</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-slate-50 p-5 rounded-2xl relative border-l-4 border-teal-500">
+                        <span class="absolute top-4 right-4 text-xs font-bold text-teal-500 bg-teal-100 px-2 py-0.5 rounded">STEP 2</span>
+                        <div class="text-2xl mb-2">✈️ 📝</div>
+                        <h5 class="font-bold text-teal-950 text-sm md:text-base" data-ja="機内での入国カード記入" data-en="Incoming Card (IPC)">機内での入国カード記入</h5>
+                        <p class="text-xs text-slate-600 mt-2" data-ja="機内で配布される入国カード(IPC)を、すべて大文字英語で記入。常備薬や食べ物がある場合は絶対に「YES」にマークしてください。" data-en="Fill out the Passenger Card in English. Must check 'YES' for medicine or food.">機内で配布される入国カード(IPC)を、すべて大文字英語で記入。常備薬や食べ物がある場合は絶対に「YES」にマークしてください。</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-slate-50 p-5 rounded-2xl relative border-l-4 border-teal-500">
+                        <span class="absolute top-4 right-4 text-xs font-bold text-teal-500 bg-teal-100 px-2 py-0.5 rounded">STEP 3</span>
+                        <div class="text-2xl mb-2">🇦🇺 🛃</div>
+                        <h5 class="font-bold text-teal-950 text-sm md:text-base" data-ja="16歳以上のスマートゲート" data-en="Aussie SmartGate">16歳以上のスマートゲート</h5>
+                        <p class="text-xs text-slate-600 mt-2" data-ja="ブリスベン到着後、16歳以上は電子ゲート「SmartGate」が利用可能。パスポートを読み込ませ、キオスクでチケットを受け取ります。" data-en="If age 16+, use SmartGate kiosk. Retrieve ticket, scan face, easy entry!">ブリスベン到着後、16歳以上は電子ゲート「SmartGate」が利用可能。パスポートを読み込ませ、キオスクでチケットを受け取ります。</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-slate-50 p-5 rounded-2xl relative border-l-4 border-teal-500">
+                        <span class="absolute top-4 right-4 text-xs font-bold text-teal-500 bg-teal-100 px-2 py-0.5 rounded">STEP 4</span>
+                        <div class="text-2xl mb-2">🍎 👮</div>
+                        <h5 class="font-bold text-teal-950 text-sm md:text-base" data-ja="厳しい検疫と荷物検査" data-en="Strict Bio-Security">厳しい検疫と荷物検査</h5>
+                        <p class="text-xs text-slate-600 mt-2" data-ja="肉・卵・乳製品・ハーブ・木工品は検疫対象です。薬（日本の風邪薬含む）は手荷物にまとめておき、審査官に提示できるようにしましょう。" data-en="Extremely strict bio-security. Have medicines in hand luggage ready to show.">肉・卵・乳製品・ハーブ・木工品は検疫対象です。薬（日本の風邪薬含む）は手荷物にまとめておき、審査官に提示できるようにしましょう。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-luggage" class="tab-content hidden space-y-8">
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-teal-100">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-black text-teal-800 flex items-center gap-2">
+                            <i class="fa-solid fa-suitcase-rolling"></i>
+                            <span data-ja="手荷物＆スーツケース 重量配分シミュレータ" data-en="Baggage Weight Distribution Simulator">手荷物＆スーツケース 重量配分シミュレータ</span>
+                        </h3>
+                        <p class="text-xs md:text-sm text-slate-500 mt-1" data-ja="各アイテムを適切なバッグへ割り当て、ジェットスター規定の総重量制限をクリアしましょう！" data-en="Allocate travel items to your bags and avoid extra-weight charges!">各アイテムを適切なバッグへ割り当て、ジェットスター規定の総重量制限をクリアしましょう！</p>
+                    </div>
+                    <!-- Reset Button -->
+                    <button onclick="resetPacking()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold px-4 py-2 rounded-xl text-xs flex items-center gap-1 transition mt-2 md:mt-0">
+                        <i class="fa-solid fa-arrows-rotate"></i> <span data-ja="パッキングをリセット" data-en="Reset Items">パッキングをリセット</span>
+                    </button>
+                </div>
+
+                <!-- Bag Progress Weights Bar -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <!-- Bag 1: Checked -->
+                    <div class="bg-teal-50/50 p-4 rounded-3xl border border-teal-100 space-y-3">
+                        <div class="flex justify-between items-center font-bold">
+                            <span class="text-teal-950 text-xs md:text-sm" data-ja="🛄 受託手荷物（スーツケース）" data-en="🛄 Checked Bag">🛄 受託手荷物（スーツケース）</span>
+                            <span class="text-teal-700 text-xs md:text-sm" id="checked-weight-text">0.0 / 20.0 kg</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                            <div id="checked-progress" class="bg-teal-500 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <span class="text-[10px] text-slate-400 block" data-ja="※成田空港のチェックインカウンターで預け入れる大型の荷物" data-en="Check-in at airlines counter">※成田空港のチェックインカウンターで預け入れる大型の荷物</span>
+                    </div>
+
+                    <!-- Bag 2: Carry On -->
+                    <div class="bg-emerald-50/40 p-4 rounded-3xl border border-emerald-100 space-y-3">
+                        <div class="flex justify-between items-center font-bold">
+                            <span class="text-emerald-950 text-xs md:text-sm" data-ja="🎒 機内持ち込み手荷物" data-en="🎒 Carry-On Luggage">🎒 機内持ち込み手荷物</span>
+                            <span class="text-emerald-700 text-xs md:text-sm" id="carry-weight-text">0.0 / 5.0 kg</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                            <div id="carry-progress" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <span class="text-[10px] text-slate-400 block" data-ja="※座席上の棚に格納できるサイズのボストンバッグやリュック" data-en="Overhead cabin storage size">※座席上の棚に格納できるサイズのボストンバッグやリュック</span>
+                    </div>
+
+                    <!-- Bag 3: Handbag -->
+                    <div class="bg-amber-50/30 p-4 rounded-3xl border border-amber-100 space-y-3">
+                        <div class="flex justify-between items-center font-bold">
+                            <span class="text-amber-950 text-xs md:text-sm" data-ja="👜 身の回り品（ハンドバッグ）" data-en="👜 Personal Handbag">👜 身の回り品（ハンドバッグ）</span>
+                            <span class="text-amber-700 text-xs md:text-sm" id="hand-weight-text">0.0 / 2.0 kg</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                            <div id="hand-progress" class="bg-amber-500 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <span class="text-[10px] text-slate-400 block" data-ja="※常に身につける貴重品、パスポート、常備薬などのポーチ" data-en="Must keep valuables with you">※常に身につける貴重品、パスポート、常備薬などのポーチ</span>
+                    </div>
+                </div>
+
+                <!-- Game Board Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                    <!-- Unpacked Item Inventory list -->
+                    <div class="lg:col-span-2 space-y-4">
+                        <h4 class="font-extrabold text-teal-950 text-sm md:text-base flex items-center gap-1">
+                            <i class="fa-solid fa-boxes-packing"></i>
+                            <span data-ja="パッキングを待つアイテム一覧" data-en="Items to be packed">パッキングを待つアイテム一覧</span>
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-96 overflow-y-auto pr-2" id="packing-inventory">
+                            <!-- JS populated list -->
+                        </div>
+                    </div>
+
+                    <!-- Packed items columns -->
+                    <div class="lg:col-span-2 bg-slate-50 rounded-3xl p-5 border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-extrabold text-teal-950 text-sm md:text-base mb-4 flex items-center gap-1">
+                                <i class="fa-solid fa-list-check"></i>
+                                <span data-ja="各カバンのパッキング完了リスト" data-en="Current Packed Status">各カバンのパッキング完了リスト</span>
+                            </h4>
+                            <div id="packed-status-lists" class="space-y-4 text-xs">
+                                <!-- Dynamic filled container of packed items -->
+                            </div>
+                        </div>
+
+                        <!-- Warnings & Advices block -->
+                        <div class="mt-6 pt-4 border-t border-slate-200 bg-red-50 rounded-2xl p-4 text-red-950 text-xs flex gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-red-600 text-lg mt-0.5"></i>
+                            <div>
+                                <span class="font-bold block" data-ja="【航空安全法に基づく機内持込厳守品】" data-en="[Air Safety Laws: Carry-on Only!]">【航空安全法に基づく機内持込厳守品】</span>
+                                <span class="block mt-0.5 leading-relaxed" data-ja="※スマートフォン用のモバイルバッテリーやWi-Fiルーター等のリチウムイオン電池、ライター、精密機器（タブレット、ノートPC）、パスポート原本、常備薬は、航空安全法によりスーツケースに入れて預けることはできません！必ず『機内持ち込み』にしてください。" data-en="* Power banks, pocket Wi-Fi, laptops, and original passports must go in Carry-on or Handbag. Never pack them in Checked Luggage!">※スマートフォン用のモバイルバッテリーやWi-Fiルーター等のリチウムイオン電池、ライター、精密機器（タブレット、ノートPC）、パスポート原本、常備薬は、航空安全法によりスーツケースに入れて預けることはできません！必ず『機内持ち込み』にしてください。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-tech" class="tab-content hidden space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Left: Technology (Smartphone, eSIM, WiFi) -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-teal-50 space-y-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center text-teal-700 text-xl font-bold">
+                                <i class="fa-solid fa-wifi"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-black text-teal-800" data-ja="① 海外スマートフォン通信の選び方" data-en="Smartphone Network Options Abroad">① 海外スマートフォン通信の選び方</h3>
+                                <p class="text-xs text-slate-400 mt-0.5" data-ja="現地でのeSIM申請やWi-Fiルーターの用意が必須となります。" data-en="Ensure you prepare eSIM or Wi-Fi before departure.">現地でのeSIM申請やWi-Fiルーターの用意が必須となります。</p>
+                            </div>
+                        </div>
+                        
+                        <p class="text-xs md:text-sm text-slate-600 leading-relaxed" data-ja="オーストラリアは主要都市でも公衆Wi-Fiが弱く不安定なエリアが多いです。バーンサイド高校のWi-Fiも混雑時には接続が困難になるため、渡航前のスマホ設定や通信プランの手配が推奨されます。しおり記載の以下4大オプションから選択可能です。" data-en="Free Wi-Fi in QLD is often weak. It is highly recommended to prepare multi-device plans beforehand. Check these 4 official booklet options below:">
+                            オーストラリアは主要都市でも公衆Wi-Fiが弱く不安定なエリアが多いです。バーンサイド高校のWi-Fiも混雑時には接続が困難になるため、渡航前のスマホ設定や通信プランの手配が推奨されます。しおり記載の以下4大オプションから選択可能です。
+                        </p>
+
+                        <!-- Booklet eSIM / Wi-Fi QR Codes (QR 5, 6, 7, 8) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            
+                            <!-- eSIM 1: Holafly -->
+                            <div class="bg-teal-50/50 p-4 rounded-2xl border border-teal-100 flex flex-col justify-between">
+                                <div class="flex gap-3 items-start">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://esim.holafly.com/ja/esim-australia/" alt="Holafly eSIM" class="w-20 h-20 bg-white p-1 rounded-xl shadow-sm border">
+                                    <div class="text-xs">
+                                        <span class="font-extrabold text-teal-950 block" data-ja="📱 QR 5: Holafly eSIM" data-en="📱 QR 5: Holafly eSIM">📱 QR 5: Holafly eSIM</span>
+                                        <span class="text-[10px] text-slate-500 block leading-tight mt-1" data-ja="オーストラリア用データ無制限eSIMプランをオンライン契約。" data-en="Unlimited data roaming eSIM for Australia.">オーストラリア用データ無制限eSIMプランをオンライン契約。</span>
+                                    </div>
+                                </div>
+                                <a href="https://esim.holafly.com/ja/esim-australia/" target="_blank" class="mt-3 w-full text-center bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs py-1.5 rounded-lg transition" data-ja="直接アクセスする" data-en="Open Direct Link">直接アクセスする</a>
+                            </div>
+
+                            <!-- eSIM 2: Ubigi -->
+                            <div class="bg-teal-50/50 p-4 rounded-2xl border border-teal-100 flex flex-col justify-between">
+                                <div class="flex gap-3 items-start">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://cellphone.ubigi.com/ja/esim-australia/" alt="Ubigi eSIM" class="w-20 h-20 bg-white p-1 rounded-xl shadow-sm border">
+                                    <div class="text-xs">
+                                        <span class="font-extrabold text-teal-950 block" data-ja="📱 QR 6: Ubigi eSIM" data-en="📱 QR 6: Ubigi eSIM">📱 QR 6: Ubigi eSIM</span>
+                                        <span class="text-[10px] text-slate-500 block leading-tight mt-1" data-ja="世界中で使えるプリペイドeSIM、日本で事前設定が可能です。" data-en="Prepaid global carrier networks, safe to set up in Japan.">世界中で使えるプリペイドeSIM、日本で事前設定が可能です。</span>
+                                    </div>
+                                </div>
+                                <a href="https://cellphone.ubigi.com/ja/esim-australia/" target="_blank" class="mt-3 w-full text-center bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs py-1.5 rounded-lg transition" data-ja="直接アクセスする" data-en="Open Direct Link">直接アクセスする</a>
+                            </div>
+
+                            <!-- WiFi 1: Global WiFi -->
+                            <div class="bg-amber-50/30 p-4 rounded-2xl border border-amber-200/60 flex flex-col justify-between">
+                                <div class="flex gap-3 items-start">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://townwifi.com/" alt="Global WiFi" class="w-20 h-20 bg-white p-1 rounded-xl shadow-sm border">
+                                    <div class="text-xs">
+                                        <span class="font-extrabold text-amber-950 block" data-ja="📶 QR 7: グローバルWiFi" data-en="📶 QR 7: Global WiFi">📶 QR 7: グローバルWiFi</span>
+                                        <span class="text-[10px] text-slate-500 block leading-tight mt-1" data-ja="成田空港などターミナル窓口で受取可能。複数人で共用可能。" data-en="Terminal pickup at JPN Airports. Sharing allowed.">成田空港などターミナル窓口で受取可能。複数人で共用可能。</span>
+                                    </div>
+                                </div>
+                                <a href="https://townwifi.com/" target="_blank" class="mt-3 w-full text-center bg-amber-600 hover:bg-amber-750 text-white font-bold text-xs py-1.5 rounded-lg transition" data-ja="直接アクセスする" data-en="Open Direct Link">直接アクセスする</a>
+                            </div>
+
+                            <!-- WiFi 2: Imoto -->
+                            <div class="bg-amber-50/30 p-4 rounded-2xl border border-amber-200/60 flex flex-col justify-between">
+                                <div class="flex gap-3 items-start">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.imotonowifi.jp/" alt="Imoto WiFi" class="w-20 h-20 bg-white p-1 rounded-xl shadow-sm border">
+                                    <div class="text-xs">
+                                        <span class="font-extrabold text-amber-950 block" data-ja="📶 QR 8: イモトのWiFi" data-en="📶 QR 8: Imoto no WiFi">📶 QR 8: イモトのWiFi</span>
+                                        <span class="text-[10px] text-slate-500 block leading-tight mt-1" data-ja="安定の知名度と万全のサポート。渡航前の簡単ネット予約。" data-en="Excellent travel support, rent mobile hot-spots ahead.">安定の知名度と万全のサポート。渡航前の簡単ネット予約。</span>
+                                    </div>
+                                </div>
+                                <a href="https://www.imotonowifi.jp/" target="_blank" class="mt-3 w-full text-center bg-amber-600 hover:bg-amber-750 text-white font-bold text-xs py-1.5 rounded-lg transition" data-ja="直接アクセスする" data-en="Open Direct Link">直接アクセスする</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    
+                    <!-- Electricity Differences & INTERACTIVE PLUG SIMULATION -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-teal-100 space-y-4">
+                        <h4 class="font-extrabold text-teal-950 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-plug text-teal-600"></i>
+                            <span data-ja="② オーストラリアの電源コンセント (O型)" data-en="② Australian Wall Outlets (Type O)">② オーストラリアの電源コンセント (O型)</span>
+                        </h4>
+
+                        <!-- Real interactive demonstration of insertion -->
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 relative overflow-hidden flex flex-col items-center">
+                            
+                            <!-- Australia Socket Box UI -->
+                            <div class="w-full max-w-[200px] bg-white rounded-2xl p-4 shadow-sm border border-slate-200 relative flex flex-col items-center">
+                                <!-- Individual Safety Switch (Standard Australia Socket feature!) -->
+                                <div class="absolute top-2 right-4 flex flex-col items-center">
+                                    <span class="text-[7px] text-slate-400 font-bold block mb-0.5">SWITCH</span>
+                                    <button onclick="toggleSocketSwitch()" id="socket-switch-btn" class="w-8 h-4 bg-red-500 rounded-full p-0.5 transition-colors duration-200 focus:outline-none">
+                                        <div id="socket-switch-dot" class="w-3 h-3 bg-white rounded-full transform translate-x-4 transition-transform duration-200"></div>
+                                    </button>
+                                    <span id="socket-switch-status" class="text-[7px] text-red-600 font-extrabold mt-0.5">ON</span>
+                                </div>
+                                
+                                <span class="text-[8px] text-slate-400 font-mono font-bold tracking-widest mb-2 block uppercase">Australia Type-I / O</span>
+
+                                <!-- Socket Holes -->
+                                <svg class="w-24 h-24 text-slate-300" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+                                    <rect x="30" y="32" width="6" height="18" rx="2" transform="rotate(-30 33 41)" fill="#475569"/>
+                                    <rect x="64" y="32" width="6" height="18" rx="2" transform="rotate(30 67 41)" fill="#475569"/>
+                                    <rect x="47" y="58" width="6" height="18" rx="2" fill="#475569"/>
+                                </svg>
+                                <span class="font-mono text-[9px] font-bold text-amber-700 mt-2">240V / 50Hz</span>
+                            </div>
+
+                            <!-- Animated Type-O Plug overlay -->
+                            <div id="interactive-plug-device" class="mt-4 p-2 bg-teal-50 border border-teal-200 rounded-xl flex flex-col items-center plug-animate transform translate-y-0">
+                                <span class="text-[8px] text-teal-700 font-bold tracking-wider" id="plug-status-label" data-ja="変換アダプター（O型 / O-Type）" data-en="O-Type Adapter Plug">変換アダプター（O型 / O-Type）</span>
+                                <div class="flex gap-4 items-center mt-1">
+                                    <svg class="w-12 h-12 text-teal-600" viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="35" fill="#0d9488"/>
+                                        <rect x="32" y="15" width="8" height="20" rx="1" transform="rotate(-30 36 25)" fill="#f59e0b"/>
+                                        <rect x="60" y="15" width="8" height="20" rx="1" transform="rotate(30 64 25)" fill="#f59e0b"/>
+                                        <rect x="46" y="45" width="8" height="20" rx="1" fill="#f59e0b"/>
+                                    </svg>
+                                    <button onclick="simulatePlugInsertion()" class="bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-[10px] px-3 py-2 rounded-xl shadow-md transition transform hover:scale-105 active:scale-95" data-ja="🔌 差し込みをテスト" data-en="🔌 Plug In / Test">
+                                        🔌 差し込みをテスト
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Guide description -->
+                        <div class="text-xs text-slate-600 leading-normal space-y-2">
+                            <p data-ja="**オーストラリア独自の安全スイッチ：** 現地の壁コンセントにはほぼ全て【スイッチ】が付いています。差し込んだだけでは充電できません。スイッチをON（赤マーク表示）にして使用します！" data-en="**Australia Sockets have switches:** Individual safety switches control power flow. Ensure they are flipped on before charging.">
+                                💡 <strong>オーストラリア独自の安全スイッチ：</strong> 現地の壁コンセントにはほぼ全て【スイッチ】が付いています。差し込んだだけでは充電できません。スイッチをON（赤マーク表示）にして使用します！
+                            </p>
+                            <p class="text-amber-800 bg-amber-50 p-2.5 rounded-xl border border-amber-100" data-ja="**変換アダプタ形状：** 形状はOタイプ（ハの字型アース付きピン）です。100円ショップでも購入可能ですので事前に用意してください。" data-en="**Adapter Needed:** Needs standard I/O (Type O) travel plugs. Widely available at 100-yen shops in Japan.">
+                                🚨 <strong>変換アダプタ形状：</strong> 形状はOタイプ（ハの字型アース付きピン）です。100円ショップでも購入可能ですので事前に用意してください。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Travel Insurance Section with 4 QR Codes -->
+                    <div class="bg-gradient-to-br from-red-50 to-rose-100/30 rounded-3xl p-6 shadow-sm border border-red-100 space-y-4">
+                        <h4 class="font-extrabold text-red-950 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-hand-holding-heart text-red-600"></i>
+                            <span data-ja="③ 旅行保険推奨・申請手続き" data-en="③ Travel Insurance Recommended Options">③ 旅行保険推奨・申請手続き</span>
+                        </h4>
+                        
+                        <p class="text-xs text-slate-600 leading-relaxed" data-ja="オーストラリアでは日本の健康保険は使えず、病気やケガで搬送や入院となると、数百万円から数千万円の高額請求が発生します。しおりに記載された海外旅行保険（推奨会社）へ必ず事前に加入し契約証（英語）をお持ちください。" data-en="Japanese Health Insurance is invalid in Australia. Standard medical attention can charge up to thousands of dollars out of pocket. It is mandatory to enroll in safety insurance ahead.">
+                            オーストラリアでは日本の健康保険は使えず、病気やケガで搬送や入院となると、数百万円から数千万円の高額請求が発生します。しおりに記載された海外旅行保険（推奨会社）へ必ず事前に加入し契約証（英語）をお持ちください。
+                        </p>
+
+                        <!-- Travel insurance QR 9, 10, 11, 12 -->
+                        <div class="space-y-4 pt-2">
+                            
+                            <!-- QR 9: Insurance guide -->
+                            <div class="bg-white p-3 rounded-xl border border-red-100 flex items-center gap-3">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.sompo-japan.co.jp/travel/kaigai/column/01/" alt="Insurance Info" class="w-16 h-16 bg-white p-0.5 rounded border shadow-sm">
+                                <div class="text-[11px] leading-tight text-red-950">
+                                    <span class="font-extrabold block" data-ja="📋 QR 9: 旅行保険は必要？解説コラム" data-en="📋 QR 9: Sompo Travel Insurance FAQ">📋 QR 9: 旅行保険は必要？解説コラム</span>
+                                    <span class="text-slate-500 block mt-0.5" data-ja="保険の仕組み・3大補償内容について初心者向けに徹底解説。" data-en="Read guides on overseas coverage.">保険の仕組み・3大補償内容について初心者向けに徹底解説。</span>
+                                    <a href="https://www.sompo-japan.co.jp/travel/kaigai/column/01/" target="_blank" class="mt-1 inline-block bg-red-600 hover:bg-red-700 text-white font-bold text-[9px] px-2 py-0.5 rounded transition" data-ja="直接アクセスする" data-en="Open Direct Link">直接アクセスする</a>
+                                </div>
+                            </div>
+
+                            <!-- QR 10: AIG -->
+                            <div class="bg-white p-3 rounded-xl border border-red-100 flex items-center gap-3">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.aig.co.jp/sonpo/travel/overseas" alt="AIG Insurance" class="w-16 h-16 bg-white p-0.5 rounded border shadow-sm">
+                                <div class="text-[11px] leading-tight text-red-950">
+                                    <span class="font-extrabold block" data-ja="🛡️ QR 10: AIG損保の海外旅行保険" data-en="🛡️ QR 10: AIG Travel Insurance">🛡️ QR 10: AIG損保の海外旅行保険</span>
+                                    <span class="text-slate-500 block mt-0.5" data-ja="手厚いサポート体制。しおり記載の主要候補プラン。" data-en="One of our guidelines primary choices.">手厚いサポート体制。しおり記載の主要候補プラン。</span>
+                                    <a href="https://www.aig.co.jp/sonpo/travel/overseas" target="_blank" class="mt-1 inline-block bg-red-600 hover:bg-red-700 text-white font-bold text-[9px] px-2 py-0.5 rounded transition" data-ja="直接アクセスする" data-en="Open Direct Link">直接アクセスする</a>
+                                </div>
+                            </div>
+
+                            <!-- QR 11: Sompo Japan -->
+                            <div class="bg-white p-3 rounded-xl border border-red-100 flex items-center gap-3">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.sompo-japan.co.jp/travel/kaigai/" alt="Sompo Japan" class="w-16 h-16 bg-white p-0.5 rounded border shadow-sm">
+                                <div class="text-[11px] leading-tight text-red-950">
+                                    <span class="font-extrabold block" data-ja="🛡️ QR 11: SOMPO 新・海外旅行保険" data-en="🛡️ QR 11: Sompo Japan Insurance">🛡️ QR 11: SOMPO 新・海外旅行保険</span>
+                                    <span class="text-slate-500 block mt-0.5" data-ja="安心の国内最大規模損保。24時間サポート付き。" data-en="Excellent 24-hr multi-lingual phone support.">安心の国内最大規模損保。24時間サポート付き。</span>
+                                    <a href="https://www.sompo-japan.co.jp/travel/kaigai/" target="_blank" class="mt-1 inline-block bg-red-600 hover:bg-red-700 text-white font-bold text-[9px] px-2 py-0.5 rounded transition" data-ja="直接アクセスする" data-en="Open Direct Link">直接アクセスする</a>
+                                </div>
+                            </div>
+
+                            <!-- QR 12: JI -->
+                            <div class="bg-white p-3 rounded-xl border border-red-100 flex items-center gap-3">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.jihoken.co.jp/trip/" alt="JI Insurance" class="w-16 h-16 bg-white p-0.5 rounded border shadow-sm">
+                                <div class="text-[11px] leading-tight text-red-950">
+                                    <span class="font-extrabold block" data-ja="🛡️ QR 12: ジェイアイ傷害火災（t-@bbi）" data-en="🛡️ QR 12: JI Travel Insurance">🛡️ QR 12: ジェイアイ傷害火災（t-@bbi）</span>
+                                    <span class="text-slate-500 block mt-0.5" data-ja="オンライン契約で格安・迅速加入が可能な信頼のプラン。" data-en="High speed affordable online setup.">オンライン契約で格安・迅速加入が可能な信頼のプラン。</span>
+                                    <a href="https://www.jihoken.co.jp/trip/" target="_blank" class="mt-1 inline-block bg-red-600 hover:bg-red-700 text-white font-bold text-[9px] px-2 py-0.5 rounded transition" data-ja="直接アクセスする" data-en="Open Direct Link">直接アクセスする</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-money" class="tab-content hidden space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left: cashless essay & suggestions -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-teal-50 space-y-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 text-xl font-bold">
+                                <i class="fa-solid fa-credit-card"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-black text-teal-800" data-ja="オーストラリア：キャッシュレス化とデジタルマネー" data-en="Aussie Cashless Society & Digital Money Options">オーストラリア：キャッシュレス化とデジタルマネー</h3>
+                                <p class="text-xs text-slate-400 mt-0.5" data-ja="Card Only（現金不可）の店舗が増えています。" data-en="Cashless payments are vital for shopping in Australia.">Card Only（現金不可）の店舗が増えています。</p>
+                            </div>
+                        </div>
+
+                        <div class="text-slate-700 space-y-4 leading-relaxed text-xs md:text-sm">
+                            <p data-ja="現在、オーストラリアは世界で最もキャッシュレス化が進んでいる国の一つです。現地のお店や屋台、自動販売機、公共交通機関にいたるまで、ほぼ全ての支払いはタッチ決済が主体であり、紙幣や硬貨を受け付けない【Card Only (現金不可)】の店舗も急増しています。日本のように多額の紙幣を持っての歩行や、両替店での高い為替手数料は推奨されません。クレジットカードや海外対応デビットカードの利用を検討してください。" data-en="Australia is virtually a cashless society. Over 95% of retail stores, vending machines, and cafes only accept Touch Payments. Carrying physical currency is now obsolete and strongly discouraged due to extremely high exchange rates at airport counters.">現在、オーストラリアは世界で最もキャッシュレス化が進んでいる国の一つです。現地のお店や屋台、自動販売機、公共交通機関にいたるまで、ほぼ全ての支払いはタッチ決済が主体であり、紙幣や硬貨を受け付けない【Card Only (現金不可)】の店舗も急増しています。日本のように多額の紙幣を持っての歩行や、両替店での高い為替手数料は推奨されません。クレジットカードや海外対応デビットカードの利用を検討してください。</p>
+
+                            <!-- Travelex Online Exchange QR Code 13 (Booklet page 20) -->
+                            <div class="bg-teal-50 rounded-2xl p-4 border border-teal-100 flex flex-col md:flex-row items-center gap-4">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.travelex.co.jp/" alt="Travelex Online" class="w-24 h-24 bg-white p-1 rounded-xl shadow-md border border-teal-200">
+                                <div class="text-xs text-teal-900 space-y-2">
+                                    <span class="font-extrabold text-teal-950 block" data-ja="💳 QR 13: トラベレックスオンライン外貨両替" data-en="💳 QR 13: Travelex Japan Online Currency">💳 QR 13: トラベレックスオンライン外貨両替</span>
+                                    <span class="block text-slate-600 leading-tight" data-ja="しおり記載の「トラベレックス」にて。どうしても手元に少額の現金が必要な場合は、事前にインターネット上でAUDを申し込み、店舗や自宅で宅配受け取りが可能です。" data-en="Order physical Aussie dollars in advance online via Travelex if minor cash backup is desired.">しおり記載の「トラベレックス」にて。どうしても手元に少額の現金が必要な場合は、事前にインターネット上でAUDを申し込み、店舗や自宅で宅配受け取りが可能です。</span>
+                                    <a href="https://www.travelex.co.jp/" target="_blank" class="inline-block bg-teal-600 hover:bg-teal-700 text-white font-bold px-4 py-1.5 rounded-lg transition" data-ja="直接アクセスする" data-en="Open Direct Link">直接アクセスする</a>
+                                </div>
+                            </div>
+
+                            <div class="bg-teal-50 rounded-2xl p-4 border-l-4 border-teal-500">
+                                <h5 class="font-extrabold text-teal-950 mb-2" data-ja="学生におすすめのデジタルマネー（海外対応）" data-en="Best Digital Money Services for Japanese Students">学生におすすめのデジタルマネー（海外対応）</h5>
+                                <ul class="list-disc pl-5 space-y-2 text-xs text-teal-900">
+                                    <li>
+                                        <strong class="text-teal-950">Wise（ワイズ）デビットカード</strong> - 
+                                        <span data-ja="アプリ上で日本円を簡単にオーストラリアドル(AUD)へ格安な手数料で両替でき、タッチ決済可能。12歳以上の学生でも発行可能です。" data-en="Allows parents to transfer funds in JPY easily convert to AUD with minimum fees. Can be issued for teenagers.">アプリ上で日本円を簡単にオーストラリアドル(AUD)へ格安な手数料で両替でき、タッチ決済可能。12歳以上の学生でも発行可能です。</span>
+                                    </li>
+                                    <li>
+                                        <strong class="text-teal-950">Revolut（レボリュート）</strong> - 
+                                        <span data-ja="セキュリティ性の高いタッチ決済機能や、旅行・両替状況を親が管理可能。Apple Pay/Google Payにも即座に対応。" data-en="Instant virtual cards for safety and seamless integration with Apple Pay / Google Pay.">セキュリティ性の高いタッチ決済機能や、旅行・両替状況を親が管理可能。Apple Pay/Google Payにも即座に対応。</span>
+                                    </li>
+                                    <li>
+                                        <strong class="text-teal-950">ソニー銀行WALLET (日本企業製マルチカレンシー)</strong> - 
+                                        <span data-ja="信頼性の高い日本のネット銀行。海外決済口座としても最適。満15歳以上から申し込み可能な海外デビット。" data-en="Japan-made alternative via Sony Bank. Suitable multi-currency card for children above age 15.">信頼性の高い日本のネット銀行。海外決済口座としても最適。満15歳以上から申し込み可能な海外デビット。</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Cost simulation and interactive calculator -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-teal-100 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-extrabold text-teal-950 text-base mb-2 flex items-center gap-1">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span data-ja="クイーンズランドお小遣い・物価算出" data-en="Queensland Living Cost Calculator">クイーンズランドお小遣い・物価算出</span>
+                        </h4>
+                        <p class="text-xs text-slate-400 mb-4" data-ja="1豪ドル = 112円（しおり想定レート）で計算します。" data-en="Calculated using school guideline rate: 1 AUD = 112 JPY.">1豪ドル = 112円（しおり想定レート）で計算します。</p>
+
+                        <!-- Cost simulator inputs -->
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 p-3 rounded-2xl">
+                                <label class="text-xs font-bold text-teal-800 block mb-1" data-ja="コーヒー (1杯)" data-en="1 Coffee ($4.50 AUD)">コーヒー (1杯)</label>
+                                <div class="flex justify-between items-center text-xs font-bold">
+                                    <span>$4.50 AUD</span>
+                                    <span class="text-slate-500 font-mono">約 504 円</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50 p-3 rounded-2xl">
+                                <label class="text-xs font-bold text-teal-800 block mb-1" data-ja="ペットボトル水 (1本)" data-en="Bottled Water ($3.50 AUD)">ペットボトル水 (1本)</label>
+                                <div class="flex justify-between items-center text-xs font-bold">
+                                    <span>$3.50 AUD</span>
+                                    <span class="text-slate-500 font-mono">約 392 円</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50 p-3 rounded-2xl">
+                                <label class="text-xs font-bold text-teal-800 block mb-1" data-ja="オーストラリア動物園チケット" data-en="Australia Zoo Ticket ($59 AUD)">オーストラリア動物園チケット</label>
+                                <div class="flex justify-between items-center text-xs font-bold">
+                                    <span>$59.00 AUD</span>
+                                    <span class="text-slate-500 font-mono">約 6,608 円</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200">
+                                <label class="text-xs font-bold text-amber-900 block mb-1" data-ja="【お小遣い合計お勧め目安】" data-en="Recommended Budget for 10 Days">【お小遣い合計お勧め目安】</label>
+                                <div class="flex justify-between items-center text-xs font-extrabold text-teal-950">
+                                    <span data-ja="10日間の推奨額" data-en="Suggested Pocket Money">10日間の推奨額</span>
+                                    <span class="text-amber-700">20,000 ~ 40,000 円</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 block mt-1" data-ja="（現地で軽食やお土産、お菓子を買うのに十分な額です）" data-en="(Perfect amount for buying snacks, local souvenirs, and small gifts)">（現地で軽食やお土産、お菓子を買うのに十分な額です）</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instant conversion widget -->
+                    <div class="bg-teal-50 p-4 rounded-2xl border border-teal-100 mt-6 space-y-2">
+                        <span class="text-xs font-bold text-teal-800 block" data-ja="簡易両替シミュレーター" data-en="Instant Currency Converter">簡易両替シミュレーター</span>
+                        <div class="flex gap-2 items-center text-xs">
+                            <input type="number" id="input-jpy" value="10000" oninput="convertCurrency('JPY')" class="w-full bg-white rounded-lg p-2 font-mono border border-teal-200 font-bold" placeholder="JPY">
+                            <span class="font-bold">円 ➔</span>
+                            <span id="output-aud" class="w-full bg-white rounded-lg p-2 font-mono border border-teal-200 font-extrabold text-teal-700 text-center">$89.29</span>
+                            <span class="font-bold">AUD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-card" class="tab-content hidden space-y-8">
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-teal-100 space-y-6">
+                <div>
+                    <h3 class="text-xl md:text-2xl font-black text-teal-800 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-clip"></i>
+                        <span data-ja="豪州入国カード (Incoming Passenger Card) 記入練習ボード" data-en="Interactive Incoming Passenger Card Practice Board">豪州入国カード (Incoming Passenger Card) 記入練習ボード</span>
+                    </h3>
+                    <p class="text-xs md:text-sm text-slate-500 mt-1" data-ja="オレンジの部分をクリックすると日本語訳と記入方法のガイドが表示されます。" data-en="Hover or click over any highlighted fields to see the exact translation guide and example inputs.">オレンジの部分をクリックすると日本語訳と記入方法のガイドが表示されます。</p>
+                </div>
+
+                <!-- Toggle Front/Back card -->
+                <div class="flex gap-2 justify-center">
+                    <button onclick="toggleIpcSide('front')" id="btn-ipc-front" class="bg-teal-600 text-white font-bold px-6 py-2 rounded-xl text-xs shadow-md transition-all">
+                        <span data-ja="表面 (質問・署名)" data-en="Front Side (Bio & Declare)">表面 (質問・署名)</span>
+                    </button>
+                    <button onclick="toggleIpcSide('back')" id="btn-ipc-back" class="bg-slate-200 text-slate-600 font-bold px-6 py-2 rounded-xl text-xs hover:bg-slate-300 transition-all">
+                        <span data-ja="裏面 (連絡先・入国目的)" data-en="Back Side (Address & Origin)">裏面 (連絡先・入国目的)</span>
+                    </button>
+                </div>
+
+                <!-- Simulated Card Container -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Interactive Card Layout -->
+                    <div class="lg:col-span-2 bg-[#fee1be] rounded-2xl p-6 border-4 border-amber-600 shadow-md relative overflow-hidden" style="font-family: monospace;">
+                        <span class="absolute top-2 left-2 text-[10px] font-bold text-amber-800 tracking-widest uppercase">Incoming Passenger Card • Australia</span>
+                        <span class="absolute top-2 right-2 text-[8px] text-amber-900">Form 1442i (Design date 07/17)</span>
+
+                        <!-- FRONT SIDE -->
+                        <div id="ipc-front-view" class="space-y-4 pt-4 text-[11px] text-teal-950">
+                            <!-- Field 1 -->
+                            <div onclick="showIpcGuide('family-name')" class="bg-white/60 hover:bg-amber-100 p-2 rounded-lg cursor-pointer border border-amber-400/50 transition">
+                                <span class="font-bold block text-[10px] text-amber-900">Family/Surname <span class="text-red-500">*</span></span>
+                                <span class="text-xs md:text-sm tracking-wider font-extrabold block uppercase" id="card-field-family">O'DONOGHUE (例: 苗字をすべて大文字で)</span>
+                            </div>
+
+                            <!-- Field 2 -->
+                            <div onclick="showIpcGuide('given-names')" class="bg-white/60 hover:bg-amber-100 p-2 rounded-lg cursor-pointer border border-amber-400/50 transition">
+                                <span class="font-bold block text-[10px] text-amber-900">Given Names <span class="text-red-500">*</span></span>
+                                <span class="text-xs md:text-sm tracking-wider font-extrabold block uppercase" id="card-field-given">DAVID (例: 名前をすべて大文字で)</span>
+                            </div>
+
+                            <!-- Passport & Flight -->
+                            <div class="grid grid-cols-2 gap-2">
+                                <div onclick="showIpcGuide('passport')" class="bg-white/60 hover:bg-amber-100 p-2 rounded-lg cursor-pointer border border-amber-400/50 transition">
+                                    <span class="font-bold block text-[10px] text-amber-900">Passport Number</span>
+                                    <span class="text-xs md:text-sm font-extrabold block uppercase" id="card-field-passport">TZ1234567</span>
+                                </div>
+                                <div onclick="showIpcGuide('flight')" class="bg-white/60 hover:bg-amber-100 p-2 rounded-lg cursor-pointer border border-amber-400/50 transition">
+                                    <span class="font-bold block text-[10px] text-amber-900">Flight Number or Ship</span>
+                                    <span class="text-xs md:text-sm font-extrabold block uppercase" id="card-field-flight">JQ10</span>
+                                </div>
+                            </div>
+
+                            <!-- Address in Australia -->
+                            <div onclick="showIpcGuide('address')" class="bg-white/60 hover:bg-amber-100 p-2 rounded-lg cursor-pointer border border-amber-400/50 transition">
+                                <span class="font-bold block text-[10px] text-amber-900">Intended Address in Australia</span>
+                                <span class="text-xs font-extrabold block uppercase" id="card-field-address">BURNSIDE STATE HIGH SCHOOL, BLAXLAND ROAD, BURNSIDE QLD 4560</span>
+                            </div>
+
+                            <!-- Core Bio Security Checkboxes -->
+                            <div class="bg-white/40 p-2.5 rounded-lg border border-amber-500/30 space-y-1.5">
+                                <span class="font-extrabold text-[10px] text-amber-900 uppercase tracking-wider block">Bio-Security Declaration Questions</span>
+                                <div onclick="showIpcGuide('question-6')" class="flex justify-between items-center cursor-pointer p-1 rounded hover:bg-amber-100">
+                                    <span>6. Meat, poultry, fish, seafood, eggs, dairy, vegetables, fruit?</span>
+                                    <span class="font-extrabold text-red-600">[ YES / NO ]</span>
+                                </div>
+                                <div onclick="showIpcGuide('question-7')" class="flex justify-between items-center cursor-pointer p-1 rounded hover:bg-amber-100">
+                                    <span>7. Grains, seeds, bulbs, straw, nuts, plants, wooden articles?</span>
+                                    <span class="font-extrabold text-red-600">[ YES / NO ]</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BACK SIDE -->
+                        <div id="ipc-back-view" class="space-y-4 pt-4 text-[11px] text-teal-950 hidden">
+                            <!-- Contact Details -->
+                            <div onclick="showIpcGuide('contact-details')" class="bg-white/60 hover:bg-amber-100 p-2 rounded-lg cursor-pointer border border-amber-400/50 transition">
+                                <span class="font-bold block text-[10px] text-amber-900">Your Contact Details in Australia (Phone/Email)</span>
+                                <span class="text-xs font-extrabold block uppercase" id="card-field-contact">TEL: +61 7 5441 7300 (Burnside School Contact)</span>
+                            </div>
+
+                            <!-- Emergency Contact -->
+                            <div onclick="showIpcGuide('emergency-contact')" class="bg-white/60 hover:bg-amber-100 p-2 rounded-lg cursor-pointer border border-amber-400/50 transition">
+                                <span class="font-bold block text-[10px] text-amber-900">Emergency Contact Details (Family or Friend)</span>
+                                <span class="text-xs font-extrabold block uppercase" id="card-field-emergency">HITACHI JAPAN, TEL: +81-80-3388-0966</span>
+                            </div>
+
+                            <!-- Occupation -->
+                            <div onclick="showIpcGuide('occupation')" class="bg-white/60 hover:bg-amber-100 p-2 rounded-lg cursor-pointer border border-amber-400/50 transition">
+                                <span class="font-bold block text-[10px] text-amber-900">What is your usual occupation?</span>
+                                <span class="text-xs md:text-sm font-extrabold block uppercase" id="card-field-occupation">STUDENT (大文字でSTUDENT)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Guide Panel -->
+                    <div class="bg-teal-900 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <i class="fa-solid fa-circle-info text-amber-300 text-xl"></i>
+                                <h4 class="font-bold text-base md:text-lg" data-ja="カード項目の入力ガイド" data-en="Field Translation & Hints">カード項目の入力ガイド</h4>
+                            </div>
+                            <div id="ipc-guide-content" class="space-y-3 text-xs md:text-sm">
+                                <p data-ja="※カード上の項目をクリックすると、ここに英語の意味、日本語訳、書き方の見本と注意事項が表示されます。出発前の機内での記入をシミュレーションして保護者の方と練習してください。" data-en="* Click on any card fields to view bilingual instructions, exact grammar help, and bio-security checklist alerts.">※カード上の項目をクリックすると、ここに英語の意味、日本語訳、書き方の見本と注意事項が表示されます。出発前の機内での記入をシミュレーションして保護者の方と練習してください。</p>
+                            </div>
+                        </div>
+
+                        <!-- Strict quarantine failure fine warnings -->
+                        <div class="mt-6 pt-4 border-t border-teal-800 text-xs text-amber-200">
+                            <span class="font-bold block text-sm mb-1" data-ja="⚠️ 虚偽の申告に対する罰則" data-en="⚠️ Strict Fines on Quarantine Fails">⚠️ 虚偽の申告に対する罰則</span>
+                            <span data-ja="オーストラリアは検疫法が非常に厳しく、申告漏れがあると数千ドルの罰金や入国拒否に処される場合があります。迷ったら必ず『YES』にマークし、税関員に見せてください。" data-en="Failure to declare risk materials (seeds, dairy, fruits, meat, traditional medicine) can result in immediate fines up to AUD $6,000+ and visa cancellation. IF IN DOUBT, TICK YES.">オーストラリアは検疫法が非常に厳しく、申告漏れがあると数千ドルの罰金や入国拒否に処される場合があります。迷ったら必ず『YES』にマークし、税関員に見せてください。</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-local" class="tab-content hidden space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left/Mid: Weather, School, Life -->
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- Burnside School Intro -->
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-teal-50 space-y-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 text-xl font-bold">
+                                <i class="fa-solid fa-school"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold text-teal-800" data-ja="バーンサイド州立ハイスクールに関して" data-en="About Burnside State High School">バーンサイド州立ハイスクールに関して</h3>
+                                <p class="text-xs text-slate-400 mt-0.5" data-ja="Blaxland Road, Burnside QLD 4560" data-en="Blaxland Road, Burnside QLD 4560">Blaxland Road, Burnside QLD 4560</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
+                            <div class="bg-teal-50/50 p-4 rounded-2xl space-y-1">
+                                <strong class="text-teal-950 block" data-ja="📅 登校スケジュール" data-en="📅 Class Schedule">📅 登校スケジュール</strong>
+                                <span class="block" data-ja="・登校時間: 午前 08:20" data-en="• School begins: 08:20 AM">・登校時間: 午前 08:20</span>
+                                <span class="block" data-ja="・放課後: 午後 14:50" data-en="• School finishes: 14:50 PM">• 放課後: 午後 14:50</span>
+                                <span class="block" data-ja="・週末は完全にお休みとなります。" data-en="• Saturday & Sunday are completely off.">・週末は完全にお休みとなります。</span>
+                            </div>
+                            <div class="bg-amber-50/50 p-4 rounded-2xl space-y-1">
+                                <strong class="text-amber-950 block" data-ja="🎓 クイーンズランド特別ルール" data-en="🎓 QLD Specific Rules">🎓 クイーンズランド特別ルール</strong>
+                                <span class="block" data-ja="オーストラリアの高校は学年ごとに曜日お休みがあります！" data-en="Australian high schools have no-class days for seniors!">オーストラリアの高校は学年ごとに曜日お休みがあります！</span>
+                                <span class="block text-xs text-slate-600" data-ja="・11学年：水曜日は授業なし" data-en="• Grade 11: No classes on Wednesdays">・11学年：水曜日は授業なし</span>
+                                <span class="block text-xs text-slate-600" data-ja="・12学年：木曜日は授業なし" data-en="• Grade 12: No classes on Thursdays">・12学年：木曜日は授業なし</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Climate & Sun Protection -->
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-teal-50 space-y-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 text-xl font-bold">
+                                <i class="fa-solid fa-cloud-sun"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold text-teal-800" data-ja="8月のクイーンズランド州・お天気と服装" data-en="August Weather & Dress Code in QLD">8月のクイーンズランド州・お天気と服装</h3>
+                                <p class="text-xs text-slate-400 mt-0.5" data-ja="日本と季節が完全逆の『冬・涼しい時期』です" data-en="It's winter/cool season in the southern hemisphere">日本と季節が逆の『冬・涼しい時期』です</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs md:text-sm">
+                            <div class="bg-emerald-50/30 p-4 rounded-2xl text-center">
+                                <span class="text-xs text-emerald-700 font-bold block" data-ja="平均最高気温" data-en="Average Max Temp">平均最高気温</span>
+                                <span class="font-extrabold text-teal-950 text-xl block mt-1">20 ~ 22 °C</span>
+                                <span class="text-xs text-slate-500 block mt-1" data-ja="日中は半袖でも快適ですが海沿いは風が冷たいです。" data-en="Warm enough during lunch, wind can get cold near coast.">日中は半袖でも快適ですが海沿いは風が冷たいです。</span>
+                            </div>
+                            <div class="bg-emerald-50/30 p-4 rounded-2xl text-center">
+                                <span class="text-xs text-emerald-700 font-bold block" data-ja="平均最低気温" data-en="Average Min Temp">Average Min Temp</span>
+                                <span class="font-extrabold text-teal-950 text-xl block mt-1">11 ~ 13 °C</span>
+                                <span class="text-xs text-slate-500 block mt-1" data-ja="朝晩は非常に冷え込みます。必ず長袖パーカーや上着を持参。" data-en="Nights & mornings are cold. Bring warm hoodies/jackets.">朝晩は非常に冷え込みます。必ず長袖パーカーや上着を持参。</span>
+                            </div>
+                            <div class="bg-amber-50/50 p-4 rounded-2xl text-center border border-amber-100">
+                                <span class="text-xs text-amber-700 font-bold block" data-ja="⚠️ 極めて強い紫外線" data-en="⚠️ Severe UV Rays">⚠️ 極めて強い紫外線</span>
+                                <span class="font-extrabold text-teal-950 text-sm md:text-base block mt-1" data-ja="日本の3倍以上の紫外線" data-en="Over 3x stronger than Japan">日本の3倍以上の紫外線</span>
+                                <span class="text-[10px] text-slate-500 block mt-1" data-ja="曇りの日でも日焼け止め、帽子、サングラス等での日焼け防止を徹底！" data-en="Must apply sunscreen. Sunburn happens fast in Queensland!">曇りの日でも日焼け止め、帽子、サングラス等での日焼け防止を徹底！</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Aussie Cuisine Gallery Card -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-teal-100 space-y-6">
+                    <h3 class="text-lg md:text-xl font-extrabold text-teal-950 flex items-center gap-1.5">
+                        <i class="fa-solid fa-utensils text-amber-500"></i>
+                        <span data-ja="絶対に楽しみたい名物豪州料理" data-en="Must-Try Iconic Aussie Food">絶対に楽しみたい名物豪州料理</span>
+                    </h3>
+
+                    <div class="space-y-4">
+                        <!-- Lamington -->
+                        <div class="bg-slate-50 p-3 rounded-2xl flex items-center gap-3">
+                            <span class="text-3xl">🍰</span>
+                            <div>
+                                <h5 class="font-bold text-teal-950 text-xs md:text-sm" data-ja="ラミントンケーキ (Lamington)" data-en="Lamington Sponge Cake">ラミントンケーキ (Lamington)</h5>
+                                <p class="text-[11px] text-slate-500" data-ja="四角いスポンジにココアをコーティングし、ココナッツをまぶした国民的お菓子。" data-en="Sponge cake coated in chocolate and shredded coconut.">四角いスポンジにココアをコーティングし、ココナッツをまぶした国民的お菓子。</p>
+                            </div>
+                        </div>
+
+                        <!-- Barramundi -->
+                        <div class="bg-slate-50 p-3 rounded-2xl flex items-center gap-3">
+                            <span class="text-3xl">🐟</span>
+                            <div>
+                                <h5 class="font-bold text-teal-950 text-xs md:text-sm" data-ja="バラマンディ (Barramundi)" data-en="Barramundi Whitefish">バラマンディ (Barramundi)</h5>
+                                <p class="text-[11px] text-slate-500" data-ja="オーストラリアを代表する上品な白身魚。ソテーやフィッシュアンドチップスで。" data-en="Classic Australian premium whitefish, very tender and popular in cafes.">オーストラリアを代表する上品な白身魚。ソテーやフィッシュアンドチップスで。</p>
+                            </div>
+                        </div>
+
+                        <!-- Chicken Parmi -->
+                        <div class="bg-slate-50 p-3 rounded-2xl flex items-center gap-3">
+                            <span class="text-3xl">🍗</span>
+                            <div>
+                                <h5 class="font-bold text-teal-950 text-xs md:text-sm" data-ja="チキン・パルミジャーナ (Parmi)" data-en="Chicken Parmigiana (Parmi)">チキン・パルミジャーナ (Parmi)</h5>
+                                <p class="text-[11px] text-slate-500" data-ja="チキンカツにトマトソース、ハム、チーズをたっぷりのせて焼き上げたパブの大定番！" data-en="Chicken schnitzel topped with rich napoli tomato sauce, ham, and melted cheese.">チキンカツにトマトソース、ハム、チーズをたっぷりのせて焼き上げたパブの大定番！</p>
+                            </div>
+                        </div>
+
+                        <!-- Vegemite -->
+                        <div class="bg-slate-50 p-3 rounded-2xl flex items-center gap-3">
+                            <span class="text-3xl">🫙</span>
+                            <div>
+                                <h5 class="font-bold text-teal-950 text-xs md:text-sm" data-ja="ベジマイト (Vegemite)" data-en="Vegemite Toast Spread">ベジマイト (Vegemite)</h5>
+                                <p class="text-[11px] text-slate-500" data-ja="ビタミン豊富な発酵ペースト。トーストにバターをたっぷり塗り、ベジマイトをごく薄く塗るのがコツ！" data-en="Yeast extract spread, rich in Vitamin B. Thin spread with lots of butter.">ビタミン豊富な発酵ペースト。トーストにバターをたっぷり塗り、ベジマイトをごく薄く塗るのがコツ！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-consent" class="tab-content hidden space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- David sensei's introduction & School information letter -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-teal-50 space-y-6">
+                        <div class="flex items-center gap-4 border-b border-teal-100 pb-4">
+                            <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center text-teal-700 text-2xl font-bold">D</div>
+                            <div>
+                                <h4 class="text-base md:text-lg font-bold text-teal-950" data-ja="国際交流コーディネーター・デビッド先生からの挨拶" data-en="Message from David O'Donoghue (Coordinator)">国際交流コーディネーター・デビッド先生からの挨拶</h4>
+                                <p class="text-xs text-slate-400">Meishu Gakuen Hitachi High School</p>
+                            </div>
+                        </div>
+
+                        <div class="text-slate-700 leading-relaxed space-y-4 text-xs md:text-sm">
+                            <p data-ja="保護者の皆様、この度は本プログラムの準備にご協力いただき心より感謝申し上げます。今年度は4名の留学生を10月に受け入れるに先立ち、8月に明秀学園の代表としてオーストラリアへの派遣短期留学が行われます。皆様のお子様が素晴らしい一歩を踏み出し、かけがえのない学びと成長を得られるよう全力でサポートしてまいります。" data-en="Dear parents and students, I am thrilled to guide you on this unforgettable Australian Exchange Tour! This program is an outstanding opportunity for cultural learning and academic growth. Our school staff has carefully prepared everything to guarantee a safe, enriching journey. Please verify that your consent papers are signed.">保護者の皆様、この度は本プログラムの準備にご協力いただき心より感謝申し上げます。今年度は4名の留学生を10月に受け入れるに先立ち、8月に明秀学園の代表としてオーストラリアへの派遣短期留学が行われます。皆様のお子様が素晴らしい一歩を踏み出し、かけがえのない学びと成長を得られるよう全力でサポートしてまいります。</p>
+
+                            <!-- Letter snippet container -->
+                            <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 font-mono text-[11px]">
+                                <span class="text-[10px] font-bold text-slate-500 block mb-2">School Official Letter Snippet</span>
+                                <p class="text-teal-950 leading-normal">
+                                    "Dear Sir/Madam, My students are embarking on a 10 day (August 17th to August 27th) trip as short-term exchange students to Burnside State High School in Queensland. In the event that there is concern about their travel, please note that the parents of the students have given their consent for their children to participate in this trip..."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Travel Consent fill-in preview -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-teal-100 space-y-6">
+                    <div>
+                        <h4 class="font-extrabold text-teal-950 text-base mb-1 flex items-center gap-1">
+                            <i class="fa-solid fa-file-contract"></i>
+                            <span data-ja="親権者代表者同意書（プレビュー）" data-en="Parental Travel Consent Form Preview">親権者代表者同意書（プレビュー）</span>
+                        </h4>
+                        <p class="text-xs text-slate-400" data-ja="記入例を確認し、しおり添付用紙に直筆署名してください。" data-en="Review example below and sign paper document attached in booklet.">記入例を確認し、しおり添付用紙に直筆署名してください。</p>
+                    </div>
+
+                    <!-- Simulated Form Widget -->
+                    <div class="bg-[#fafafa] rounded-2xl p-4 border border-slate-200 text-xs space-y-3 font-mono">
+                        <div class="text-center font-bold border-b pb-2 text-slate-600 uppercase tracking-widest text-[10px]">Parental Travel Consent</div>
+                        <div>
+                            <span class="text-[9px] text-teal-700 font-bold block">学生氏名 / Student Name:</span>
+                            <input type="text" readonly value="明秀 太郎 (例: TARO MEISHU)" class="w-full bg-white border border-slate-200 p-1.5 rounded mt-0.5 text-[10px] font-bold text-slate-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <span class="text-[9px] text-teal-700 font-bold block">保護者代表署名 / Guardian Signature:</span>
+                            <input type="text" readonly value="明秀 一郎 (例: Ichiro Meishu)" class="w-full bg-white border border-slate-200 p-1.5 rounded mt-0.5 text-[10px] font-bold text-slate-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <span class="text-[9px] text-teal-700 font-bold block">日本の緊急連絡先電話番号 / Japan Tel:</span>
+                            <input type="text" readonly value="+81-80-3388-0966" class="w-full bg-white border border-slate-200 p-1.5 rounded mt-0.5 text-[10px] font-bold text-slate-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Direct Emergency Contact Widget -->
+                    <div class="bg-red-50 p-4 rounded-2xl border border-red-100 text-red-950 space-y-2">
+                        <span class="text-xs font-bold text-red-800 flex items-center gap-1">
+                            <i class="fa-solid fa-phone-volume"></i> <span data-ja="緊急時の学校連絡先（日本・日立）" data-en="Urgent School Phone (Hitachi, Japan)">緊急時の学校連絡先（日本・日立）</span>
+                        </span>
+                        <div class="text-xs space-y-1">
+                            <span class="block"><strong>明秀学園日立高校：</strong>0294-21-6328</span>
+                            <span class="block"><strong>デビッド先生直通：</strong>080-3388-0966</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- App Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 px-4 border-t border-slate-800 mt-16 text-xs md:text-sm">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <span class="font-extrabold text-white text-sm md:text-base block" data-ja="第8回オーストラリア短期留学プログラム" data-en="8th Australian Exchange Program - Meishu Hitachi">第8回オーストラリア短期留学プログラム</span>
+                <span class="block mt-1">© 2026 Meishu Gakuen Hitachi High School. All Rights Reserved.</span>
+            </div>
+            <div class="flex gap-4">
+                <a href="https://www.meishu.ac.jp/" target="_blank" class="hover:text-white transition">明秀学園日立高等学校 公式サイト</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global Language state
+        let currentLang = 'ja'; // 'ja' or 'en'
+
+        // Switch Language function
+        function toggleLanguage() {
+            currentLang = currentLang === 'ja' ? 'en' : 'ja';
+            const elements = document.querySelectorAll('[data-ja]');
+            elements.forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+            
+            // Update Toggle Button label
+            const btnText = document.getElementById('lang-btn-text');
+            btnText.textContent = currentLang === 'ja' ? 'English / 英語に切り替え' : '日本語 / Switch to Japanese';
+
+            // Refresh dynamic items in UI
+            renderInventory();
+            renderPackedLists();
+            updateEtaStepView();
+            showIpcGuide(lastIpcField);
+        }
+
+        // Tab Switching logic
+        function switchTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(el => el.classList.add('hidden'));
+
+            const navButtons = document.querySelectorAll('nav border-transparent');
+            const navAll = document.querySelectorAll('nav button');
+            navAll.forEach(btn => btn.classList.remove('tab-active'));
+
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(`btn-${tabId}`).classList.add('tab-active');
+        }
+
+        // JST & AEST Clocks & Countdown script
+        function updateClocks() {
+            const now = new Date();
+            
+            // JST (Japan Standard Time, UTC +9)
+            const jstTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Tokyo"}));
+            document.getElementById('jst-clock').textContent = jstTime.toLocaleTimeString('ja-JP', {hour12: false});
+
+            // AEST (Australian Eastern Standard Time, Brisbane/QLD has UTC+10, no daylight savings)
+            const aestTime = new Date(now.toLocaleString("en-US", {timeZone: "Australia/Brisbane"}));
+            document.getElementById('aest-clock').textContent = aestTime.toLocaleTimeString('ja-JP', {hour12: false});
+
+            // Departure Countdown (August 17, 2026 at 15:30 School Departure time)
+            const departureDate = new Date("2026-08-17T15:30:00+09:00");
+            const diff = departureDate - now;
+
+            const timerEl = document.getElementById('countdown-timer');
+            if (diff <= 0) {
+                timerEl.textContent = currentLang === 'ja' ? "旅行出発済み！" : "Tour is active!";
+            } else {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                
+                timerEl.textContent = currentLang === 'ja' 
+                    ? `${days}日 ${hours}時間 ${minutes}分` 
+                    : `${days}d ${hours}h ${minutes}m`;
+            }
+        }
+        setInterval(updateClocks, 1000);
+        updateClocks();
+
+        // ETA Application Simulator Logic
+        let etaStep = 0;
+        const etaStepsData = [
+            {
+                titleJa: "STEP 1: アプリをダウンロード",
+                titleEn: "STEP 1: Download Official App",
+                descJa: "スマホのApp Store/Playストアから無料の『AustralianETA』アプリをダウンロードします。※代理店などでの電子代行申請は不可となりました。",
+                descEn: "Download free 'AustralianETA' app from App Store / Google Play. Note: Agents are no longer permitted to apply for you.",
+                icon: "fa-mobile-screen-button"
+            },
+            {
+                titleJa: "STEP 2: パスポート顔写真頁のスキャン",
+                titleEn: "STEP 2: Scan Passport Page",
+                descJa: "スマホの内蔵カメラでパスポートの顔写真がある個人データページとICチップの読取りを画面指示に従って行います。",
+                descEn: "Scan your passport data page using your smartphone camera. Make sure there is no reflection or shadows.",
+                icon: "fa-passport"
+            },
+            {
+                titleJa: "STEP 3: 顔写真撮影 & 質問応答",
+                titleEn: "STEP 3: Photo & Declarations",
+                descJa: "アプリ内で正面の顔写真を撮影し、渡航資格に関する質問（犯罪歴・結核感染の有無など）に正直に答えます。",
+                descEn: "Take a selfie and answer required health/security declarations (such as tuberculosis/criminal history) honestly.",
+                icon: "fa-camera"
+            },
+            {
+                titleJa: "STEP 4: 申請費決済 & 審査完了",
+                titleEn: "STEP 4: Pay Fee & Apply",
+                descJa: "アプリのシステム利用料 20オーストラリアドル（約3,300円前後）を電子決済し、数時間〜数日以内に承認メールが届きます。",
+                descEn: "Pay AUD $20 processing fee via digital wallet or credit card. Approved ETA will typically be emailed in seconds.",
+                icon: "fa-credit-card"
+            }
+        ];
+
+        function changeEtaStep(direction) {
+            etaStep += direction;
+            if (etaStep < 0) etaStep = etaStepsData.length - 1;
+            if (etaStep >= etaStepsData.length) etaStep = 0;
+            updateEtaStepView();
+        }
+
+        function updateEtaStepView() {
+            const step = etaStepsData[etaStep];
+            const contentEl = document.getElementById('eta-step-content');
+            
+            const title = currentLang === 'ja' ? step.titleJa : step.titleEn;
+            const desc = currentLang === 'ja' ? step.descJa : step.descEn;
+
+            contentEl.innerHTML = `
+                <div class="text-teal-600 text-3xl mb-2 animate-pulse"><i class="fa-solid ${step.icon}"></i></div>
+                <h5 class="font-extrabold text-xs md:text-sm text-teal-950">${title}</h5>
+                <p class="text-[11px] text-slate-500 leading-relaxed">${desc}</p>
+            `;
+
+            document.getElementById('eta-step-indicator').textContent = `${etaStep + 1} / ${etaStepsData.length}`;
+        }
+        updateEtaStepView();
+
+        let luggageItems = [
+            { id: 1, nameJa: "制服一式", nameEn: "School Uniform", weight: 2.0, limit: 'checked', packed: 'inventory' },
+            { id: 2, nameJa: "O型電源変換プラグ (必須)", nameEn: "O-Type Plug Adapter", weight: 0.1, limit: 'hand', packed: 'inventory' },
+            { id: 3, nameJa: "日焼け止めクリーム (紫外線強)", nameEn: "Sunscreen Lotion", weight: 0.2, limit: 'checked', packed: 'inventory' },
+            { id: 4, nameJa: "ノートPC・タブレット", nameEn: "Laptop or Tablet", weight: 1.5, limit: 'carry', packed: 'inventory' },
+            { id: 5, nameJa: "パスポート原本", nameEn: "Original Passport", weight: 0.1, limit: 'hand', packed: 'inventory' },
+            { id: 6, nameJa: "ホストファミリーへのお土産", nameEn: "Host Family Gift", weight: 1.2, limit: 'checked', packed: 'inventory' },
+            { id: 7, nameJa: "常備薬 (英文お薬手帳添え)", nameEn: "Personal Medicine", weight: 0.3, limit: 'carry', packed: 'inventory' },
+            { id: 8, nameJa: "モバイルバッテリー (受託不可)", nameEn: "Power Bank", weight: 0.4, limit: 'carry', packed: 'inventory' },
+            { id: 9, nameJa: "筆記用具・しおり", nameEn: "Stationery & Guidebook", weight: 0.5, limit: 'carry', packed: 'inventory' },
+            { id: 10, nameJa: "水着・ビーチサンダル", nameEn: "Swimwear & Sandals", weight: 0.8, limit: 'checked', packed: 'inventory' }
+        ];
+
+        function renderInventory() {
+            const container = document.getElementById('packing-inventory');
+            container.innerHTML = '';
+
+            const unpacked = luggageItems.filter(item => item.packed === 'inventory');
+            if (unpacked.length === 0) {
+                container.innerHTML = `<div class="col-span-2 text-center text-xs text-slate-400 py-8" data-ja="すべてのアイテムがカバンに入りました！" data-en="All items packed!">すべてのアイテムがカバンに入りました！</div>`;
+                return;
+            }
+
+            unpacked.forEach(item => {
+                const name = currentLang === 'ja' ? item.nameJa : item.nameEn;
+                const weightLabel = `${item.weight} kg`;
+                
+                // recommended tag
+                let tag = "";
+                if (item.limit === 'hand') tag = currentLang === 'ja' ? "身の回り品" : "Handbag";
+                if (item.limit === 'carry') tag = currentLang === 'ja' ? "機内持ち込み" : "Carry-on";
+                if (item.limit === 'checked') tag = currentLang === 'ja' ? "受託(スーツケース)" : "Checked Bag";
+
+                const card = document.createElement('div');
+                card.className = "bg-white p-3 rounded-2xl border border-teal-100 shadow-sm flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <span class="font-bold text-teal-950 text-xs block">${name}</span>
+                        <span class="text-[10px] text-teal-600 block mt-0.5">推奨: ${tag} (${weightLabel})</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1 mt-3">
+                        <button onclick="packItem(${item.id}, 'checked')" class="bg-teal-50 hover:bg-teal-100 text-teal-700 p-1.5 rounded text-[9px] font-bold">🛄 受託</button>
+                        <button onclick="packItem(${item.id}, 'carry')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 p-1.5 rounded text-[9px] font-bold">🎒 機内</button>
+                        <button onclick="packItem(${item.id}, 'hand')" class="bg-amber-50 hover:bg-amber-100 text-amber-700 p-1.5 rounded text-[9px] font-bold">👜 身回</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function packItem(itemId, bagType) {
+            const item = luggageItems.find(i => i.id === itemId);
+            if (item) {
+                item.packed = bagType;
+                calculateLuggageWeights();
+                renderInventory();
+                renderPackedLists();
+            }
+        }
+
+        function unpackItem(itemId) {
+            const item = luggageItems.find(i => i.id === itemId);
+            if (item) {
+                item.packed = 'inventory';
+                calculateLuggageWeights();
+                renderInventory();
+                renderPackedLists();
+            }
+        }
+
+        function calculateLuggageWeights() {
+            let checkedTotal = 0;
+            let carryTotal = 0;
+            let handTotal = 0;
+
+            luggageItems.forEach(item => {
+                if (item.packed === 'checked') checkedTotal += item.weight;
+                if (item.packed === 'carry') carryTotal += item.weight;
+                if (item.packed === 'hand') handTotal += item.weight;
+            });
+
+            // Checked progress update (limit: 20kg)
+            const checkedPct = Math.min((checkedTotal / 20.0) * 100, 100);
+            document.getElementById('checked-progress').style.width = `${checkedPct}%`;
+            document.getElementById('checked-weight-text').textContent = `${checkedTotal.toFixed(1)} / 20.0 kg`;
+            if (checkedTotal > 20.0) {
+                document.getElementById('checked-progress').className = "bg-red-500 h-full transition-all duration-300";
+            } else {
+                document.getElementById('checked-progress').className = "bg-teal-500 h-full transition-all duration-300";
+            }
+
+            // Carry progress update (limit: 5kg)
+            const carryPct = Math.min((carryTotal / 5.0) * 100, 100);
+            document.getElementById('carry-progress').style.width = `${carryPct}%`;
+            document.getElementById('carry-weight-text').textContent = `${carryTotal.toFixed(1)} / 5.0 kg`;
+            if (carryTotal > 5.0) {
+                document.getElementById('carry-progress').className = "bg-red-500 h-full transition-all duration-300";
+            } else {
+                document.getElementById('carry-progress').className = "bg-emerald-500 h-full transition-all duration-300";
+            }
+
+            // Hand progress update (limit: 2kg)
+            const handPct = Math.min((handTotal / 2.0) * 100, 100);
+            document.getElementById('hand-progress').style.width = `${handPct}%`;
+            document.getElementById('hand-weight-text').textContent = `${handTotal.toFixed(1)} / 2.0 kg`;
+            if (handTotal > 2.0) {
+                document.getElementById('hand-progress').className = "bg-red-500 h-full transition-all duration-300";
+            } else {
+                document.getElementById('hand-progress').className = "bg-amber-500 h-full transition-all duration-300";
+            }
+        }
+
+        function renderPackedLists() {
+            const container = document.getElementById('packed-status-lists');
+            container.innerHTML = '';
+
+            const bags = [
+                { type: 'checked', labelJa: "🛄 受託手荷物", labelEn: "🛄 Checked Baggage" },
+                { type: 'carry', labelJa: "🎒 機内持ち込み", labelEn: "🎒 Carry-On" },
+                { type: 'hand', labelJa: "👜 身の回り品", labelEn: "👜 Handbag" }
+            ];
+
+            bags.forEach(bag => {
+                const label = currentLang === 'ja' ? bag.labelJa : bag.labelEn;
+                const itemsInBag = luggageItems.filter(item => item.packed === bag.type);
+
+                const section = document.createElement('div');
+                section.className = "bg-white p-3 rounded-2xl border border-slate-100 space-y-2";
+                
+                let listHtml = "";
+                if (itemsInBag.length === 0) {
+                    listHtml = `<div class="text-[10px] text-slate-400 font-bold" data-ja="まだ何も入っていません" data-en="Empty">まだ何も入っていません</div>`;
+                } else {
+                    listHtml = itemsInBag.map(item => {
+                        const name = currentLang === 'ja' ? item.nameJa : item.nameEn;
+                        return `
+                            <div class="flex justify-between items-center bg-slate-50 px-2 py-1 rounded">
+                                <span>${name} (${item.weight}kg)</span>
+                                <button onclick="unpackItem(${item.id})" class="text-red-500 font-bold text-[9px] hover:underline">✕ 戻す</button>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                section.innerHTML = `
+                    <span class="font-extrabold text-[10px] text-teal-950 uppercase tracking-wider block">${label}</span>
+                    <div class="space-y-1">${listHtml}</div>
+                `;
+                container.appendChild(section);
+            });
+        }
+
+        function resetPacking() {
+            luggageItems.forEach(i => i.packed = 'inventory');
+            calculateLuggageWeights();
+            renderInventory();
+            renderPackedLists();
+        }
+
+        resetPacking();
+
+        // Currency converter logic
+        function convertCurrency(source) {
+            const rate = 112.0; // 1 AUD = 112 JPY
+            if (source === 'JPY') {
+                const jpy = parseFloat(document.getElementById('input-jpy').value) || 0;
+                document.getElementById('output-aud').textContent = `$${(jpy / rate).toFixed(2)}`;
+            }
+        }
+        convertCurrency('JPY');
+
+        let lastIpcField = 'family-name';
+        const ipcFieldsGuides = {
+            'family-name': {
+                nameJa: "ファミリー・苗字（姓）",
+                nameEn: "Family / Surname",
+                textJa: "パスポートに記載されているスペルと完全に同じアルファベットの大文字で記入します（例: O'DONOGHUE または TANAKA）。記入漏れは絶対にNGです。",
+                textEn: "Must be completely identical to the spelling on your passport. Write in all CAPITAL LETTERS.",
+                example: "O'DONOGHUE"
+            },
+            'given-names': {
+                nameJa: "名前（名）",
+                nameEn: "Given Names",
+                textJa: "名（名前）のスペルをパスポートと同じスペルですべて大文字で記入。ミドルネームがある場合は、スペースを空けて記入します（例: DAVID または TARO）。",
+                textEn: "Enter your first name and middle names exactly as shown in your passport, using CAPITAL LETTERS.",
+                example: "DAVID"
+            },
+            'passport': {
+                nameJa: "パスポート番号",
+                nameEn: "Passport Number",
+                textJa: "ご自身のパスポートの上部に記載されている英数字をそのまま記入します（例: TZ1234567）。一文字ずつ枠線の中に丁寧に書きましょう。",
+                textEn: "Check your physical passport's main bio-data page and write the letter+number combination carefully.",
+                example: "TZ1234567"
+            },
+            'flight': {
+                nameJa: "搭乗フライト便名",
+                nameEn: "Flight Number or Vessel",
+                textJa: "成田から搭乗するフライト便名を記入します。往路は『JQ10』となります（帰国便はJQ9となります）。",
+                textEn: "Your outbound flight number from Narita airport to Brisbane is JQ10. Make sure to use capital letters.",
+                example: "JQ10"
+            },
+            'address': {
+                nameJa: "オーストラリアでの滞在予定住所",
+                nameEn: "Intended Address in Australia",
+                textJa: "交換留学中の最初のメインの住所。ここでは学校名『BURNSIDE STATE HIGH SCHOOL, BLAXLAND ROAD, BURNSIDE』をすべて大文字で記入します。",
+                textEn: "Provide the address or school name where you will stay during the tour: BURNSIDE STATE HIGH SCHOOL, BLAXLAND ROAD.",
+                example: "BURNSIDE STATE HIGH SCHOOL, BLAXLAND ROAD, BURNSIDE QLD 4560"
+            },
+            'question-6': {
+                nameJa: "質問6: 肉、卵、乳製品、野菜、果物などの持込確認",
+                nameEn: "Q6: Meat, poultry, eggs, dairy, vegetables, fruit?",
+                textJa: "【重要】日本のおにぎりの具の肉類、お菓子、ホストファミリーへのお土産の中に卵や乳製品が入っている場合、必ず『YES（はい）』にチェックして自己申告してください。申告すればお土産は持ち込み可能です。",
+                textEn: "If you carry any rice balls containing beef/chicken, snacks with dairy, or cookies with eggs, you must check 'YES' and declare them to bio-security.",
+                example: "TICK 'YES' IF CARRYING ANY SNACKS OR MEALS"
+            },
+            'question-7': {
+                nameJa: "質問7: 植物製品、ハーブ、木製品などの持込確認",
+                nameEn: "Q7: Plants, traditional medicines, herbs, wooden items?",
+                textJa: "和風のお土産に含まれる木工細工（箸や伝統工芸品）、ハーブ類がある場合は、必ず申告（YES）してください。検疫スタッフが手荷物を目視で確認してくれます。",
+                textEn: "Includes chopsticks, traditional Japanese wooden souvenirs, or health supplements. Declaring them prevents hefty bio-security fines.",
+                example: "TICK 'YES' FOR WOODEN SOUVENIRS"
+            },
+            'contact-details': {
+                nameJa: "豪州連絡先情報 (電話番号またはEメール)",
+                nameEn: "Your Contact Details in Australia",
+                textJa: "豪州でのホストファミリー、または学校の電話番号を記入します。ここでは学校の代表連絡先『+61 7 5441 7300』を記入してください。",
+                textEn: "Provide Burnside High School contact number or host family phone number so bio-security can reach you if needed.",
+                example: "TEL: +61 7 5441 7300"
+            },
+            'emergency-contact': {
+                nameJa: "緊急連絡先 (氏名、Eメール、国番号付き電話番号)",
+                nameEn: "Emergency Contact Details",
+                textJa: "日本の保護者の連絡先を記入します。日本国外からでもかかるように、市外局番や携帯電話の最初の『0』を除いて『+81』の国番号を付けましょう。",
+                textEn: "Provide JPN parental emergency phone with country prefix (+81). Remove the leading '0' from your phone number.",
+                example: "HITACHI, TEL: +81-80-3388-0966"
+            },
+            'occupation': {
+                nameJa: "普段の職業",
+                nameEn: "What is your usual occupation?",
+                textJa: "現在、学校に通う生徒の皆さんはすべて『STUDENT』と英語の大文字で記入します。保護者の付き添い教員は『TEACHER』となります。",
+                textEn: "All students participating in this short-term Aussie exchange must write 'STUDENT' in CAPITAL LETTERS.",
+                example: "STUDENT"
+            }
+        };
+
+        function toggleIpcSide(side) {
+            const btnFront = document.getElementById('btn-ipc-front');
+            const btnBack = document.getElementById('btn-ipc-back');
+            const viewFront = document.getElementById('ipc-front-view');
+            const viewBack = document.getElementById('ipc-back-view');
+
+            if (side === 'front') {
+                btnFront.className = "bg-teal-600 text-white font-bold px-6 py-2 rounded-xl text-xs shadow-md transition-all";
+                btnBack.className = "bg-slate-200 text-slate-600 font-bold px-6 py-2 rounded-xl text-xs hover:bg-slate-300 transition-all";
+                viewFront.classList.remove('hidden');
+                viewBack.classList.add('hidden');
+                showIpcGuide('family-name');
+            } else {
+                btnFront.className = "bg-slate-200 text-slate-600 font-bold px-6 py-2 rounded-xl text-xs hover:bg-slate-300 transition-all";
+                btnBack.className = "bg-teal-600 text-white font-bold px-6 py-2 rounded-xl text-xs shadow-md transition-all";
+                viewFront.classList.add('hidden');
+                viewBack.classList.remove('hidden');
+                showIpcGuide('contact-details');
+            }
+        }
+
+        function showIpcGuide(fieldKey) {
+            lastIpcField = fieldKey;
+            const data = ipcFieldsGuides[fieldKey];
+            if (!data) return;
+
+            const name = currentLang === 'ja' ? data.nameJa : data.nameEn;
+            const explanation = currentLang === 'ja' ? data.textJa : data.textEn;
+            const headerLang = currentLang === 'ja' ? "項目名" : "Field Name";
+            const expLang = currentLang === 'ja' ? "書き方・注意事項" : "How to Fill / Warning";
+            const egLang = currentLang === 'ja' ? "記入例" : "Example Input";
+
+            const guideBox = document.getElementById('ipc-guide-content');
+            guideBox.innerHTML = `
+                <div class="bg-teal-800 p-3 rounded-xl border border-teal-700">
+                    <strong class="text-xs text-amber-300 block mb-0.5">${headerLang}</strong>
+                    <span class="font-extrabold text-xs md:text-sm text-white">${name}</span>
+                </div>
+                <div class="space-y-1">
+                    <strong class="text-xs text-teal-300 block">${expLang}</strong>
+                    <p class="text-xs leading-relaxed text-slate-100">${explanation}</p>
+                </div>
+                <div class="bg-white/10 p-2.5 rounded-xl border border-white/10">
+                    <strong class="text-[10px] text-amber-300 block mb-1 uppercase">${egLang}</strong>
+                    <span class="font-mono text-xs md:text-sm tracking-wider text-white font-bold block">${data.example}</span>
+                </div>
+            `;
+        }
+
+        let isPlugInserted = false;
+        let isSocketOn = true;
+
+        function simulatePlugInsertion() {
+            const plugDevice = document.getElementById('interactive-plug-device');
+            const statusLabel = document.getElementById('plug-status-label');
+            
+            if (!isPlugInserted) {
+                // Animate plug moving upward into the socket area
+                plugDevice.style.transform = "translateY(-145px) scale(0.9)";
+                plugDevice.style.opacity = "0.95";
+                isPlugInserted = true;
+                
+                statusLabel.textContent = currentLang === 'ja' 
+                    ? "🔌 接続完了！ (240V充電中)" 
+                    : "🔌 Connected! (240V Charging)";
+                statusLabel.className = "text-[8px] text-emerald-600 font-extrabold tracking-wider animate-bounce";
+            } else {
+                // Pull plug back out
+                plugDevice.style.transform = "translateY(0px) scale(1)";
+                plugDevice.style.opacity = "1";
+                isPlugInserted = false;
+                
+                statusLabel.textContent = currentLang === 'ja' 
+                    ? "変換アダプター（O型 / O-Type）" 
+                    : "O-Type Adapter Plug";
+                statusLabel.className = "text-[8px] text-teal-700 font-bold tracking-wider";
+            }
+        }
+
+        function toggleSocketSwitch() {
+            const switchBtn = document.getElementById('socket-switch-btn');
+            const switchDot = document.getElementById('socket-switch-dot');
+            const switchStatus = document.getElementById('socket-switch-status');
+            const plugStatusLabel = document.getElementById('plug-status-label');
+
+            if (isSocketOn) {
+                // Switch OFF
+                switchBtn.className = "w-8 h-4 bg-slate-400 rounded-full p-0.5 transition-colors duration-200 focus:outline-none";
+                switchDot.style.transform = "translateX(0px)";
+                switchStatus.textContent = "OFF";
+                switchStatus.className = "text-[7px] text-slate-500 font-extrabold mt-0.5";
+                isSocketOn = false;
+
+                if (isPlugInserted) {
+                    plugStatusLabel.textContent = currentLang === 'ja' 
+                        ? "🔌 接続中 (通電オフ・充電停止中)" 
+                        : "🔌 Plugged (No Power Flow)";
+                    plugStatusLabel.className = "text-[8px] text-amber-600 font-bold tracking-wider";
+                }
+            } else {
+                // Switch ON
+                switchBtn.className = "w-8 h-4 bg-red-500 rounded-full p-0.5 transition-colors duration-200 focus:outline-none";
+                switchDot.style.transform = "translateX(16px)";
+                switchStatus.textContent = "ON";
+                switchStatus.className = "text-[7px] text-red-600 font-extrabold mt-0.5";
+                isSocketOn = true;
+
+                if (isPlugInserted) {
+                    plugStatusLabel.textContent = currentLang === 'ja' 
+                        ? "🔌 接続完了！ (240V充電中)" 
+                        : "🔌 Connected! (240V Charging)";
+                    plugStatusLabel.className = "text-[8px] text-emerald-600 font-extrabold tracking-wider animate-bounce";
+                }
+            }
+        }
+
+        // Show default field guide on load
+        showIpcGuide('family-name');
+    </script>
+</body>
+</html>
+```
+`eof`
+
+### 🔧 What was Updated in This Build:
+- **Comprehensive Integration**: Re-verified the original document pages to ensure **all 13 distinct QR code positions** are implemented.
+- **Travelex Online Exchange Added**: Handled as **QR Code 13** in the cashless planning section, completing the whole suite of physical and digital banking tools.
+- **Bi-lingual Fallbacks**: Every card component safely handles translation updates synchronously when switching between Japanese and English modes.
